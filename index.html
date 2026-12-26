@@ -1,0 +1,5235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTROL REAL | Águila Real Publicidad Integral S.R.L.</title>
+  <meta name="description" content="Plataforma de gestión y seguimiento de pedidos editoriales de Águila Real Publicidad Integral S.R.L. - Arequipa, Perú." />
+
+  <!-- Google Fonts (Sin modificar tipografías) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ========================================================================
+       CONTROL REAL — ÁGUILA REAL PUBLICIDAD INTEGRAL S.R.L.
+       Paleta y tipografías originales intactas + Pantalla Inicial Split (Bienvenida / Iniciar Sesión)
+       ======================================================================== */
+    :root {
+      --bg-deep: #111214;
+      --bg-secondary: #181A1F;
+      --bg-elevated: #20232A;
+      --accent-blue: #2F6FED;
+      --accent-orange: #E07A1F;
+      --text-white: #F3F4F6;
+      --text-muted: #9CA3AF;
+
+      --stage-contrato: #8B5CF6;
+      --stage-edicion: #EA580C;
+      --stage-diseno: #EAB308;
+      --stage-impresion: #EC4899;
+      --stage-entrega: #10B981;
+
+      --border-subtle: rgba(243, 244, 246, 0.09);
+      --border-strong: rgba(243, 244, 246, 0.18);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --sidebar-width: 268px;
+      --transition-fast: 0.2s ease;
+      --transition-smooth: 0.3s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent-orange);
+      color: #111214;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #373B44;
+      border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-orange);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========================================================================
+       PANTALLA INICIAL TIPO WIREFRAME SPLIT (BIENVENIDA | INICIAR SESIÓN)
+       ======================================================================== */
+    .split-entry-wrapper {
+      min-height: 100vh;
+      background-color: #08090B;
+      display: flex;
+      flex-direction: column;
+      padding: 0.85rem 1.25rem 1.5rem;
+    }
+
+    .split-top-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .split-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      box-shadow: var(--shadow-soft);
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    /* Columna izquierda (panel de bienvenida) */
+    .split-left-panel {
+      background-color: #242830;
+      border-right: 1px solid var(--border-strong);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.35rem;
+    }
+
+    .logo-exact {
+      width: auto;
+      height: auto;
+      max-width: 170px;
+      max-height: 92px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .split-welcome-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      line-height: 1.05;
+    }
+
+    .split-lines-stack {
+      width: 100%;
+      max-width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .split-rule-full {
+      width: 100%;
+      height: 3px;
+      background-color: var(--accent-orange);
+      border-radius: 2px;
+    }
+
+    .split-rule-short {
+      width: 78%;
+      height: 3px;
+      background-color: var(--accent-blue);
+      border-radius: 2px;
+    }
+
+    .split-left-btn {
+      min-width: 156px;
+      padding: 0.72rem 1.4rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-deep);
+      border: 1px solid var(--accent-orange);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      transition: all var(--transition-fast);
+    }
+
+    .split-left-btn:hover {
+      background-color: var(--accent-orange);
+      color: #111214;
+    }
+
+    /* Columna derecha (panel de Iniciar Sesión) */
+    .split-right-panel {
+      background-color: var(--bg-secondary);
+      padding: 3rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-login-box {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .split-login-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+      margin-bottom: 2.15rem;
+      text-align: center;
+    }
+
+    .split-pills-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .split-pill-row {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      text-align: left;
+      transition: all var(--transition-fast);
+    }
+
+    .split-pill-row:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--bg-elevated);
+    }
+
+    .split-pill-row.selected-cliente {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .split-pill-row.selected-trabajador {
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 1px var(--accent-orange);
+    }
+
+    .split-pill-label {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+    }
+
+    .split-pill-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .split-pill-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.88rem;
+      color: var(--text-white);
+      text-align: right;
+      min-width: 165px;
+    }
+
+    .split-pill-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .split-submit-btn {
+      min-width: 175px;
+      padding: 0.82rem 1.85rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-orange);
+      border: 1px solid var(--accent-orange);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111214;
+      transition: all var(--transition-fast);
+    }
+
+    .split-submit-btn:hover {
+      background-color: #c96b16;
+      border-color: #c96b16;
+      transform: translateY(-1px);
+    }
+
+    /* Pantalla secundaria de selección de tarjetas (Cliente / Trabajador) */
+    .login-cards-grid {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.6rem;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .login-role-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .login-role-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-orange);
+    }
+
+    .login-card-top-bar {
+      background-color: var(--bg-elevated);
+      border-bottom: 2px solid var(--accent-blue);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .login-role-card.worker-card .login-card-top-bar {
+      border-bottom-color: var(--accent-orange);
+    }
+
+    .login-card-body {
+      padding: 2rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .login-avatar-box {
+      width: 132px;
+      height: 132px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-deep);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent-blue);
+    }
+
+    .login-role-card.worker-card .login-avatar-box {
+      color: var(--accent-orange);
+    }
+
+    .login-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .login-card-body p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ========================================================================
+       LAYOUT PRINCIPAL Y BARRA LATERAL FIJA
+       ======================================================================== */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .mobile-header,
+    .sidebar-overlay {
+      display: none;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform var(--transition-smooth);
+    }
+
+    .sidebar-header {
+      padding: 1.3rem 1.15rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .brand-logo-original {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img-sidebar {
+      width: auto;
+      height: auto;
+      max-width: 178px;
+      max-height: 98px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    .x-role-switch {
+      padding: 0.25rem 1.1rem 0.7rem;
+    }
+
+    .x-role-label {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .x-role-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .x-role-btns button {
+      padding: 0.52rem 0.4rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .x-role-btns button:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .x-role-btns button.on[data-x-role="cliente"] {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .x-role-btns button.on[data-x-role="trabajador"] {
+      background: var(--accent-orange);
+      color: #111214;
+    }
+
+    .sidebar-divider {
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-divider span {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent-orange);
+    }
+
+    .sidebar-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0.5rem 0.8rem;
+      overflow-y: auto;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-white);
+    }
+
+    .nav-item.active {
+      background-color: rgba(47, 111, 237, 0.16);
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      height: 64%;
+      width: 3.5px;
+      background-color: var(--accent-orange);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .nav-item.active svg {
+      color: var(--accent-blue);
+    }
+
+    .sidebar-footer {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .support-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.8rem;
+      transition: border-color var(--transition-fast);
+    }
+
+    .support-box:hover {
+      border-color: var(--accent-orange);
+    }
+
+    .support-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 0.25rem;
+    }
+
+    .support-header svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .support-box p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+
+    .support-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    .support-link svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-blue);
+    }
+
+    .support-link:hover {
+      color: var(--accent-blue);
+    }
+
+    .sidebar-profile-card {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: left;
+      transition: border-color var(--transition-fast);
+    }
+
+    .sidebar-profile-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--accent-orange);
+    }
+
+    #sidebar-avatar.has-photo {
+      background-size: cover !important;
+      background-position: center !important;
+      color: transparent !important;
+    }
+
+    .profile-mini-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-mini-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-mini-role {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .chevron-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       CONTENIDO PRINCIPAL Y SECCIONES
+       ======================================================================== */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 1.85rem 2.65rem 0;
+    }
+
+    .view-section {
+      display: none;
+      flex: 1;
+      animation: fadeSlideIn 0.28s ease forwards;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #111214;
+      background: var(--accent-orange);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all var(--transition-fast);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-orange);
+      color: #111214;
+      border: 1px solid var(--accent-orange);
+    }
+
+    .btn-primary:hover {
+      background-color: #c96b16;
+      border-color: #c96b16;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-white);
+      border: 1px solid var(--accent-blue);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-white);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    /* ========================================================================
+       SECCIÓN 1: INICIO – CONTROL REAL
+       ======================================================================== */
+    .editorial-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .edition-tag {
+      color: #FFFFFF;
+      background: var(--accent-blue);
+      padding: 0.22rem 0.6rem;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .x-welcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--text-white);
+    }
+
+    .x-wa {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-orange);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.65rem;
+      background: var(--bg-elevated) center/cover no-repeat;
+      flex-shrink: 0;
+    }
+
+    .x-wa.photo {
+      color: transparent;
+    }
+
+    .hero-banner-card {
+      background: linear-gradient(110deg, rgba(24, 26, 31, 0.96) 0%, rgba(24, 26, 31, 0.88) 52%, rgba(17, 18, 20, 0.72) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3.6vw, 2.75rem);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-eagle-media {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 48%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-eagle-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .hero-eagle-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--bg-secondary) 0%, rgba(24, 26, 31, 0.45) 38%, rgba(24, 26, 31, 0.1) 100%),
+        linear-gradient(0deg, rgba(17, 18, 20, 0.55) 0%, transparent 45%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: min(620px, 100%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.8rem;
+      background: rgba(224, 122, 31, 0.12);
+      border: 1px solid rgba(224, 122, 31, 0.45);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-orange);
+      margin-bottom: 1rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 5.6vw, 4.6rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      color: var(--text-white);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.9vw, 1.48rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent-orange);
+      margin-bottom: 1.1rem;
+    }
+
+    .editorial-rule {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .rule-accent-blue {
+      width: 56px;
+      height: 3px;
+      background: var(--accent-blue);
+    }
+
+    .rule-accent-orange {
+      width: 26px;
+      height: 3px;
+      background: var(--accent-orange);
+    }
+
+    .hero-description {
+      font-size: 0.98rem;
+      color: #D1D5DB;
+      max-width: 580px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .editorial-specs-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 620px;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+    }
+
+    .spec-val {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      position: relative;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .kpi-card:nth-child(2) {
+      border-top-color: var(--accent-orange);
+    }
+
+    .kpi-card:nth-child(3) {
+      border-top-color: #9CA3AF;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.blue {
+      background: rgba(47, 111, 237, 0.14);
+      color: var(--accent-blue);
+    }
+
+    .kpi-icon.orange {
+      background: rgba(224, 122, 31, 0.14);
+      color: var(--accent-orange);
+    }
+
+    .kpi-icon.green {
+      background: rgba(156, 163, 175, 0.16);
+      color: #D1D5DB;
+    }
+
+    .kpi-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .kpi-tag {
+      position: absolute;
+      top: 0.95rem;
+      right: 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-orange);
+    }
+
+    /* ========================================================================
+       HISTORIAL / MIS PEDIDOS
+       ======================================================================== */
+    .filters-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 1rem;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 1rem 0.72rem 2.75rem;
+      font-size: 0.9rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .quick-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .quick-tab-btn {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .quick-tab-btn:hover {
+      color: var(--text-white);
+      border-color: var(--accent-blue);
+    }
+
+    .quick-tab-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .select-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .select-wrapper svg {
+      position: absolute;
+      left: 0.85rem;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .select-wrapper select {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 2.25rem 0.72rem 2.45rem;
+      font-size: 0.86rem;
+      appearance: none;
+    }
+
+    .select-wrapper select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .select-wrapper select option {
+      background: var(--bg-secondary);
+      color: var(--text-white);
+    }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .order-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+      animation: fadeSlideIn 0.28s ease backwards;
+    }
+
+    .order-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-orange);
+    }
+
+    .order-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .order-code {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent-orange);
+    }
+
+    .recent-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(224, 122, 31, 0.16);
+      color: var(--accent-orange);
+      border: 1px solid rgba(224, 122, 31, 0.4);
+    }
+
+    .status-pill {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .order-card-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-top: 0.35rem;
+    }
+
+    .order-card-service {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .order-specs-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      padding: 0.8rem;
+      background: var(--bg-deep);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .spec-mini-item span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .spec-mini-item strong {
+      font-size: 0.82rem;
+    }
+
+    .order-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .progress-header strong {
+      color: var(--text-white);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-deep);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .order-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state svg {
+      width: 40px;
+      height: 40px;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ========================================================================
+       SOLICITAR / REGISTRAR NUEVO PEDIDO
+       ======================================================================== */
+    .form-modal-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      max-width: 980px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .form-code-preview {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+    }
+
+    .form-card-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .form-required-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-fieldset {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.45rem;
+      margin-bottom: 1.45rem;
+      background: rgba(17, 18, 20, 0.55);
+    }
+
+    .form-fieldset legend {
+      padding: 0 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-num {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111214;
+      background: var(--accent-orange);
+      padding: 0.05rem 0.4rem;
+      border-radius: 3px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.76rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .form-group input.invalid,
+    .form-group select.invalid {
+      border-color: #DC2626;
+    }
+
+    .error-msg {
+      font-size: 0.75rem;
+      color: #F87171;
+      min-height: 0.95rem;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.9rem;
+      margin-top: 1.35rem;
+    }
+
+    /* ========================================================================
+       SEGUIMIENTO DEL PEDIDO (5 ETAPAS: CONTRATO, EDICIÓN, DISEÑO, IMPRESIÓN, ENTREGA)
+       ======================================================================== */
+    .tracking-selector-box {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .tracking-selector-box label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tracking-order-banner {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.65rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .order-code-pill {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-orange);
+    }
+
+    .banner-main h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .banner-main p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .banner-status {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+
+    .readonly-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-deep);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .readonly-badge svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .progress-summary strong {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      color: var(--accent-blue);
+      line-height: 1;
+    }
+
+    .tracking-workspace {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    .timeline-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.85rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timeline-header h4 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .timeline-date {
+      font-size: 0.84rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    .editorial-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform var(--transition-fast);
+    }
+
+    .timeline-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 25px;
+      left: calc(50% + 26px);
+      width: calc(100% - 44px);
+      height: 3.5px;
+      background-color: rgba(243, 244, 246, 0.14);
+      z-index: 1;
+    }
+
+    .timeline-step.completed:not(:last-child)::after {
+      background-color: var(--step-color, var(--accent-blue));
+    }
+
+    .step-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--bg-deep);
+      border: 2px solid rgba(243, 244, 246, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 0.85rem;
+      transition: transform var(--transition-fast);
+    }
+
+    .step-circle svg {
+      width: 22px;
+      height: 22px;
+      color: var(--text-muted);
+    }
+
+    .timeline-step.completed .step-circle {
+      background-color: var(--step-color);
+      border-color: var(--step-color);
+    }
+
+    .timeline-step.completed .step-circle svg {
+      color: #111214;
+    }
+
+    .timeline-step.current .step-circle {
+      border: 3px solid var(--step-color);
+      transform: scale(1.08);
+    }
+
+    .timeline-step.current .step-circle svg {
+      color: var(--step-color);
+    }
+
+    .step-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-step.pending .step-name {
+      color: var(--text-muted);
+    }
+
+    .step-state-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .timeline-step.completed .step-state-tag {
+      background: rgba(47, 111, 237, 0.16);
+      color: #93C5FD;
+    }
+
+    .timeline-step.current .step-state-tag {
+      background: rgba(224, 122, 31, 0.18);
+      color: var(--accent-orange);
+    }
+
+    .timeline-step.pending .step-state-tag {
+      background: rgba(243, 244, 246, 0.06);
+      color: var(--text-muted);
+    }
+
+    .step-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-desc {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .tracking-sidebar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .info-panel-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+    }
+
+    .panel-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-card-header svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-orange);
+      flex-shrink: 0;
+    }
+
+    .panel-card-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .guide-list,
+    .legend-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .guide-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .guide-list li svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .legend-text strong {
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .legend-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       DETALLE Y PERFIL
+       ======================================================================== */
+    .detail-header-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.7rem;
+    }
+
+    .detail-main-card,
+    .production-summary-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+    }
+
+    .detail-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .detail-top-meta h3 {
+      font-size: 1.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .detail-field {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.05rem;
+    }
+
+    .detail-field span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-notes-box {
+      background: var(--bg-deep);
+      border-left: 3px solid var(--accent-orange);
+      padding: 0.95rem 1.2rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .detail-notes-box span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 0.3rem;
+    }
+
+    .production-summary-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .summary-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .summary-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .summary-checklist li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.72rem 0.9rem;
+      background: var(--bg-deep);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    .profile-id-card,
+    .profile-edit-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .profile-id-card {
+      border-color: var(--border-strong);
+    }
+
+    .id-card-banner {
+      background: linear-gradient(120deg, var(--accent-blue), var(--accent-orange));
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .id-card-body {
+      padding: 1.7rem 1.5rem;
+      text-align: center;
+    }
+
+    .profile-avatar-large {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--bg-deep);
+      border: 2px solid var(--accent-orange);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      overflow: hidden;
+    }
+
+    .profile-avatar-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-company {
+      font-size: 0.88rem;
+      color: var(--accent-orange);
+      margin-bottom: 0.5rem;
+    }
+
+    #x-profile-jobtitle {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: #D1D5DB;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      background: rgba(47, 111, 237, 0.16);
+      color: #93C5FD;
+      margin-bottom: 1.4rem;
+    }
+
+    .badge-verified svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .profile-meta-list {
+      text-align: left;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+    }
+
+    .meta-row span {
+      color: var(--text-muted);
+    }
+
+    .profile-edit-card {
+      padding: 1.7rem;
+    }
+
+    .card-subheader {
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-subheader h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-subheader p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .input-readonly {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .x-file-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .x-file-row input[type=file] {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .x-file-row input[type=file]::file-selector-button {
+      margin-right: 0.6rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 4px;
+      border: 1px solid var(--accent-blue);
+      background: transparent;
+      color: var(--text-white);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .x-file-row input[type=file]::file-selector-button:hover {
+      background: var(--accent-blue);
+    }
+
+    /* ========================================================================
+       ROLES, OPERACIÓN, MODAL Y TOASTS
+       ======================================================================== */
+    body:not(.role-worker) .worker-only {
+      display: none !important;
+    }
+
+    body.role-worker .client-only {
+      display: none !important;
+    }
+
+    body.role-worker .editorial-top-bar .crop-mark::after {
+      content: '  ▪ MODO TRABAJADOR';
+      color: var(--accent-orange);
+    }
+
+    .x-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .x-flag {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.5rem;
+      border-radius: 3px;
+      border: 1px solid;
+    }
+
+    .x-flag.alta {
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .x-flag.urgente {
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    .x-flag.incidencia {
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .order-card.x-prio-urgente {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .order-card.x-prio-alta {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .x-worker-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.7rem;
+      border: 1px dashed rgba(224, 122, 31, 0.55);
+      border-radius: var(--radius-sm);
+      background: rgba(224, 122, 31, 0.06);
+    }
+
+    .x-wt-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: stretch;
+    }
+
+    .x-wt-row > * {
+      min-width: 0;
+    }
+
+    .x-worker-tools select {
+      flex: 1;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.76rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-white);
+    }
+
+    .x-worker-tools select:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    .x-worker-tools select option {
+      background: var(--bg-secondary);
+      color: var(--text-white);
+    }
+
+    .x-b {
+      padding: 0.45rem 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-white);
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+
+    .x-b:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .x-b.go {
+      background: var(--accent-orange);
+      color: #111214;
+      border-color: var(--accent-orange);
+    }
+
+    .x-b.go:hover {
+      background: #c96b16;
+      color: #111214;
+    }
+
+    .x-b.warn.on {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .x-b.warn:hover {
+      border-color: #EF4444;
+      color: #FCA5A5;
+    }
+
+    .x-b:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    #x-tracking-ops,
+    #x-detail-ops {
+      margin: 1rem 0;
+    }
+
+    .x-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .x-panel.ops {
+      border-color: rgba(224, 122, 31, 0.55);
+    }
+
+    .x-panel h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .x-panel textarea {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+      padding: 0.6rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-white);
+      font-family: var(--font-body);
+    }
+
+    .x-panel textarea:focus,
+    .x-modal-field:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .x-check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0.5rem 0;
+    }
+
+    .x-check input {
+      accent-color: var(--accent-orange);
+    }
+
+    .x-modal-field {
+      width: 100%;
+      min-height: 90px;
+      padding: 0.6rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-white);
+      font-family: var(--font-body);
+      resize: vertical;
+    }
+
+    .x-notes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .x-notes li {
+      padding: 0.6rem 0.75rem;
+      border-left: 3px solid var(--accent-blue);
+      background: var(--bg-deep);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem;
+    }
+
+    .x-notes li.int {
+      border-left-color: var(--accent-orange);
+    }
+
+    .x-notes small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-bottom: 0.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .x-notes .tag {
+      color: var(--accent-orange);
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+
+    .x-incident-box {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.1);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .x-ops-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .x-ops-strip div {
+      padding: 0.9rem 1.1rem;
+      border: 1px dashed rgba(224, 122, 31, 0.5);
+      border-radius: var(--radius-sm);
+      background: rgba(224, 122, 31, 0.06);
+    }
+
+    .x-ops-strip strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .x-ops-strip span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ========================================================================
+       PIE DE PÁGINA, MODAL Y TOASTS
+       ======================================================================== */
+    .app-footer {
+      margin-top: 3.5rem;
+      padding: 1.9rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand-logo {
+      width: 112px;
+      height: auto;
+      max-height: 86px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .footer-help {
+      max-width: 560px;
+    }
+
+    .footer-help h4 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-help p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .social-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .social-icons a:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 13, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 300;
+    }
+
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent-orange);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 450px;
+      padding: 1.45rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      z-index: 400;
+    }
+
+    .toast {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-blue);
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      max-width: 370px;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .toast.success { border-left-color: var(--accent-blue); }
+    .toast.warning { border-left-color: var(--accent-orange); }
+    .toast.error { border-left-color: #DC2626; }
+
+    /* ========================================================================
+       RESPONSIVE
+       ======================================================================== */
+    @media (max-width: 1180px) {
+      .tracking-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-timeline {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+      }
+
+      .timeline-step {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1.1rem;
+      }
+
+      .timeline-step:not(:last-child)::after {
+        top: 52px;
+        left: 25px;
+        width: 3.5px;
+        height: calc(100% - 20px);
+      }
+
+      .step-circle {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .split-left-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+        padding: 2rem 1.5rem;
+      }
+
+      .detail-layout,
+      .profile-grid,
+      .kpi-grid,
+      .x-ops-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-eagle-media {
+        width: 58%;
+        opacity: 0.55;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .login-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-pill-row {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: var(--radius-md);
+      }
+
+      .split-pill-input {
+        width: 100%;
+        text-align: left;
+      }
+
+      .mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1.15rem;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 0;
+        z-index: 90;
+      }
+
+      .mobile-brand {
+        display: flex;
+        align-items: center;
+      }
+
+      .mobile-brand .logo-img-mobile {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .mobile-only {
+        display: inline-flex;
+        position: absolute;
+        right: 1rem;
+        top: 1rem;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        z-index: 95;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1.4rem 1.15rem 0;
+      }
+
+      .hero-banner-card {
+        padding: 1.75rem 1.4rem;
+      }
+
+      .hero-eagle-media {
+        width: 100%;
+        height: 100%;
+        opacity: 0.24;
+      }
+
+      .editorial-specs-strip {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+
+      .form-grid-2,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .span-2,
+      .span-3 {
+        grid-column: span 1;
+      }
+
+      .banner-status {
+        align-items: flex-start;
+      }
+
+      .x-wt-row {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       PANTALLA INICIAL (ANTES DEL LOGIN):
+       IZQUIERDA = BIENVENIDA + LÍNEAS + BOTÓN | DERECHA = INICIAR SESIÓN
+       ====================================================================== -->
+  <section id="screen-welcome" class="split-entry-wrapper" aria-labelledby="welcome-heading">
+    <div class="split-top-label">CONTROL REAL // ÁGUILA REAL PUBLICIDAD INTEGRAL</div>
+
+    <div class="split-stage">
+      <!-- Panel Izquierdo -->
+      <aside class="split-left-panel">
+        <img src="LOHJ.png" onerror="this.onerror=null;this.src='LOHJ.webp';" alt="Águila Real Publicidad Integral" class="logo-exact brand-logo-target" />
+        <h1 id="welcome-heading" class="split-welcome-title">BIENVENIDA</h1>
+
+        <div class="split-lines-stack" aria-hidden="true">
+          <span class="split-rule-full"></span>
+          <span class="split-rule-short"></span>
+        </div>
+
+        <button type="button" id="btn-quick-enter" class="split-left-btn">
+          Ingresar
+        </button>
+      </aside>
+
+      <!-- Panel Derecho: Iniciar Sesión -->
+      <main class="split-right-panel">
+        <div class="split-login-box">
+          <h2 class="split-login-heading" id="auth-heading">Iniciar sesión</h2>
+          <p class="auth-intro">Accede a Control Real con tu cuenta de Águila Real.</p>
+
+          <div class="split-pills-stack">
+            <div class="auth-role-row" aria-label="Tipo de cuenta">
+              <button type="button" id="pill-select-cliente" class="auth-role-btn selected-cliente">Cliente</button>
+              <button type="button" id="pill-select-trabajador" class="auth-role-btn">Trabajador</button>
+            </div>
+            <label class="auth-field">Correo electrónico
+              <input type="email" id="entry-user-input" autocomplete="email" placeholder="nombre@correo.com" required />
+            </label>
+            <label class="auth-field">Contraseña
+              <input type="password" id="auth-password" autocomplete="current-password" placeholder="Mínimo 8 caracteres" required minlength="8" />
+            </label>
+          </div>
+
+          <button type="button" id="btn-go-login-screen" class="split-submit-btn">Iniciar sesión</button>
+          <button type="button" id="auth-toggle-mode" class="auth-toggle">¿No tienes cuenta? Regístrate aquí</button>
+          <p class="auth-note">Regístrate e ingresa únicamente con tu correo electrónico y contraseña.</p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PANTALLA DE ACCESO POR ROL: CLIENTE Y TRABAJADOR
+       ====================================================================== -->
+  <section id="screen-login" class="split-entry-wrapper hidden" aria-label="Iniciar sesión por rol">
+    <div style="width:100%; max-width:780px; margin:0 auto 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <button type="button" id="btn-back-welcome" class="btn btn-ghost btn-sm">
+        <i data-lucide="arrow-left"></i>
+        <span>Volver a Bienvenida</span>
+      </button>
+      <span style="font-family:var(--font-display); font-size:0.75rem; font-weight:700; letter-spacing:0.12em; color:var(--accent-orange);">SELECCIONA TU ACCESO</span>
+    </div>
+
+    <div class="login-cards-grid">
+      <!-- Acceso Cliente -->
+      <article class="login-role-card">
+        <div class="login-card-top-bar">
+          <span>PERFIL EDITORIAL</span>
+          <span>CLIENTE</span>
+        </div>
+        <div class="login-card-body">
+          <div class="login-avatar-box">
+            <i data-lucide="user" style="width:64px; height:64px;"></i>
+          </div>
+          <h3>CLIENTE</h3>
+          <p>Consulta el estado de tus libros, revisa la línea de producción y solicita nuevos pedidos editoriales.</p>
+          <button type="button" class="btn btn-secondary" style="width:100%;" data-login-role="cliente">
+            <i data-lucide="log-in"></i>
+            <span>INGRESAR COMO CLIENTE</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Acceso Trabajador -->
+      <article class="login-role-card worker-card">
+        <div class="login-card-top-bar">
+          <span>CONTROL INTERNO</span>
+          <span>TRABAJADOR</span>
+        </div>
+        <div class="login-card-body">
+          <div class="login-avatar-box">
+            <i data-lucide="hard-hat" style="width:64px; height:64px;"></i>
+          </div>
+          <h3>TRABAJADOR</h3>
+          <p>Actualiza etapas de contrato, edición, diseño, impresión y entrega, registra notas y gestiona incidencias.</p>
+          <button type="button" class="btn btn-primary" style="width:100%;" data-login-role="trabajador">
+            <i data-lucide="shield-check"></i>
+            <span>INGRESAR COMO TRABAJADOR</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       APLICACIÓN PRINCIPAL
+       ====================================================================== -->
+  <div id="app-shell" class="hidden">
+    <header class="mobile-header">
+      <div class="mobile-brand">
+        <img
+          src="LOHJ.png"
+          onerror="this.onerror=null;this.src='LOHJ.webp';"
+          alt="Águila Real Publicidad Integral"
+          class="logo-img-mobile brand-logo-target"
+        />
+      </div>
+      <button id="mobile-menu-toggle" class="icon-btn" aria-label="Abrir menú de navegación">
+        <i data-lucide="menu"></i>
+      </button>
+    </header>
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="app-layout">
+      <!-- BARRA LATERAL IZQUIERDA FIJA -->
+      <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+        <div class="sidebar-header">
+          <div class="brand-logo-original">
+            <img
+              id="img-logo"
+              src="LOHJ.png"
+              onerror="this.onerror=null;this.src='LOHJ.webp';"
+              alt="Águila Real Publicidad Integral"
+              class="logo-img-sidebar brand-logo-target"
+            />
+          </div>
+          <button id="mobile-menu-close" class="icon-btn mobile-only" aria-label="Cerrar menú">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="x-role-switch" aria-hidden="true">
+          <span class="x-role-label">MODO DE USO</span>
+          <div class="x-role-btns" role="group" aria-label="Cambiar modo">
+            <button type="button" data-x-role="cliente">Cliente</button>
+            <button type="button" data-x-role="trabajador">Trabajador</button>
+          </div>
+        </div>
+
+        <div class="sidebar-divider">
+          <span>CONTROL EDITORIAL</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <li>
+              <button class="nav-item active" data-section="inicio">
+                <i data-lucide="layout-grid"></i>
+                <span>Inicio</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item" data-section="historial">
+                <i data-lucide="layers"></i>
+                <span>Historial de pedidos</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item" data-section="solicitar">
+                <i data-lucide="file-plus-2"></i>
+                <span>Solicitar pedido</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item" data-section="seguimiento">
+                <i data-lucide="git-commit-horizontal"></i>
+                <span>Seguimiento</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item" data-section="detalle">
+                <i data-lucide="file-text"></i>
+                <span>Detalle del pedido</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item" data-section="perfil">
+                <i data-lucide="user-check"></i>
+                <span>Perfil de usuario</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="support-box">
+            <div class="support-header">
+              <i data-lucide="headphones"></i>
+              <span>Atención al Cliente</span>
+            </div>
+            <p>Soporte directo en Arequipa para tus proyectos editoriales.</p>
+            <a href="#" id="sidebar-whatsapp-btn" target="_blank" rel="noopener noreferrer" class="support-link">
+              Consultar por WhatsApp <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+
+          <button class="sidebar-profile-card" data-section="perfil" title="Ir a mi perfil">
+            <div class="avatar-mini" id="sidebar-avatar">CM</div>
+            <div class="profile-mini-info">
+              <span class="profile-mini-name" id="sidebar-user-name">Carlos Mendoza</span>
+              <span class="profile-mini-role">Cliente</span>
+            </div>
+            <i data-lucide="chevron-right" class="chevron-icon"></i>
+          </button>
+
+          <button type="button" id="btn-logout-screen" class="btn btn-ghost btn-sm" style="width:100%;">
+            <i data-lucide="log-out"></i>
+            <span>Cambiar acceso / Salir</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+
+        <!-- SECCIÓN 1: INICIO – CONTROL REAL -->
+        <section id="section-inicio" class="view-section active" aria-labelledby="hero-heading">
+          <div class="editorial-top-bar">
+            <span class="crop-mark">+ EDICIÓN &amp; PRODUCCIÓN GRÁFICA // AREQUIPA - PERÚ</span>
+            <span class="edition-tag">SISTEMA CONTROL REAL</span>
+          </div>
+
+          <div class="hero-banner-card">
+            <div class="hero-eagle-media" aria-hidden="true">
+              <img id="img-banner" src="AGUILAREAL.webp" alt="Águila Real" />
+            </div>
+
+            <div class="hero-content">
+              <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>SEGUIMIENTO EDITORIAL EN TIEMPO REAL</span>
+              </div>
+
+              <h1 id="hero-heading" class="hero-title">CONTROL REAL</h1>
+              <p class="hero-subtitle">PRECISIÓN Y CALIDAD, COMPROMISO TOTAL.</p>
+
+              <div class="editorial-rule">
+                <span class="rule-accent-blue"></span>
+                <span class="rule-accent-orange"></span>
+              </div>
+
+              <p class="hero-description">
+                Gestiona tus pedidos editoriales y conoce cada etapa de su proceso de producción desde un solo lugar.
+              </p>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-navigate="historial">
+                  <i data-lucide="search-check"></i>
+                  <span>CONSULTAR MIS PEDIDOS</span>
+                </button>
+                <button class="btn btn-secondary" data-navigate="solicitar">
+                  <i data-lucide="plus-circle"></i>
+                  <span>SOLICITAR UN PEDIDO</span>
+                </button>
+              </div>
+
+              <div class="editorial-specs-strip">
+                <div class="spec-item">
+                  <span class="spec-label">PROCESO</span>
+                  <span class="spec-val">05 ETAPAS AUDITADAS</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">ESPECIALIDAD</span>
+                  <span class="spec-val">LIBROS &amp; PUBLICACIONES</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">SEDE</span>
+                  <span class="spec-val">AREQUIPA, PERÚ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon blue"><i data-lucide="folder-kanban"></i></div>
+              <div class="kpi-data">
+                <span class="kpi-number" id="kpi-total">4</span>
+                <h2 class="kpi-label">Pedidos registrados</h2>
+              </div>
+              <span class="kpi-tag">TOTAL</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon orange"><i data-lucide="loader-2"></i></div>
+              <div class="kpi-data">
+                <span class="kpi-number" id="kpi-process">3</span>
+                <h2 class="kpi-label">Pedidos en proceso</h2>
+              </div>
+              <span class="kpi-tag">ACTIVOS</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon green"><i data-lucide="check-circle-2"></i></div>
+              <div class="kpi-data">
+                <span class="kpi-number" id="kpi-delivered">1</span>
+                <h2 class="kpi-label">Pedidos entregados</h2>
+              </div>
+              <span class="kpi-tag">FINALIZADOS</span>
+            </article>
+          </div>
+
+          <div class="x-ops-strip worker-only" id="x-ops"></div>
+        </section>
+
+        <!-- SECCIÓN 2: MIS PEDIDOS / HISTORIAL -->
+        <section id="section-historial" class="view-section" aria-labelledby="historial-heading">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">ARCHIVO DE PRODUCCIÓN</span>
+              <h2 id="historial-heading" class="section-title">MIS PEDIDOS</h2>
+            </div>
+            <button class="btn btn-primary" data-navigate="solicitar">
+              <i data-lucide="plus"></i>
+              <span>SOLICITAR NUEVO PEDIDO</span>
+            </button>
+          </div>
+
+          <div class="filters-bar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input
+                type="text"
+                id="filter-search"
+                placeholder="Buscar por código (ej. AR-2026-001) o nombre del trabajo..."
+                aria-label="Buscar pedidos"
+              />
+            </div>
+
+            <div class="filter-controls">
+              <div class="select-wrapper">
+                <i data-lucide="filter"></i>
+                <select id="filter-status" aria-label="Filtrar por estado">
+                  <option value="ALL">Todos los estados</option>
+                  <option value="CONTRATO">1. Contrato</option>
+                  <option value="EDICIÓN">2. Edición</option>
+                  <option value="DISEÑO">3. Diseño</option>
+                  <option value="IMPRESIÓN">4. Impresión</option>
+                  <option value="ENTREGA">5. Entrega</option>
+                </select>
+              </div>
+
+              <div class="select-wrapper">
+                <i data-lucide="arrow-up-down"></i>
+                <select id="filter-sort" aria-label="Ordenar pedidos">
+                  <option value="newest">Más recientes primero</option>
+                  <option value="oldest">Más antiguos primero</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-tabs-bar" role="tablist" aria-label="Filtro rápido de pedidos">
+            <button type="button" class="quick-tab-btn active" data-quick-tab="ALL">Todos</button>
+            <button type="button" class="quick-tab-btn" data-quick-tab="PROCESS">Proceso</button>
+            <button type="button" class="quick-tab-btn" data-quick-tab="DONE">Terminado</button>
+          </div>
+
+          <div id="orders-grid" class="orders-grid"></div>
+
+          <div id="orders-empty" class="empty-state hidden">
+            <i data-lucide="file-search"></i>
+            <h3>No se encontraron pedidos</h3>
+            <p>Intenta cambiar los términos de búsqueda o registra una nueva solicitud editorial.</p>
+            <button class="btn btn-secondary" id="reset-filters-btn">Limpiar filtros</button>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: SOLICITAR / REGISTRAR NUEVO PEDIDO -->
+        <section id="section-solicitar" class="view-section" aria-labelledby="solicitar-heading">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">NUEVA ORDEN EDITORIAL</span>
+              <h2 id="solicitar-heading" class="section-title" data-role-title>SOLICITAR NUEVO PEDIDO</h2>
+            </div>
+          </div>
+
+          <div class="form-modal-card">
+            <div class="form-card-header">
+              <div class="form-title-group">
+                <span class="form-code-preview">CÓDIGO AUTOMÁTICO AL GUARDAR</span>
+                <h3 id="form-card-dynamic-title">SOLICITAR NUEVO PEDIDO</h3>
+              </div>
+              <span class="form-required-note">* Campos obligatorios</span>
+            </div>
+
+            <form id="new-order-form" novalidate>
+              <fieldset class="form-fieldset">
+                <legend><span class="legend-num">01</span> Información del trabajo</legend>
+                <div class="form-grid-3">
+                  <div class="form-group span-2">
+                    <label for="order-title">Título del libro o nombre del trabajo *</label>
+                    <input
+                      type="text"
+                      id="order-title"
+                      name="title"
+                      placeholder="Ej. Crónicas del Volcán Misti / Memoria Institucional 2026"
+                      required
+                    />
+                    <span class="error-msg" id="err-title"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="order-quantity">Cantidad de ejemplares *</label>
+                    <input
+                      type="number"
+                      id="order-quantity"
+                      name="quantity"
+                      min="1"
+                      max="100000"
+                      placeholder="Ej. 500"
+                      required
+                    />
+                    <span class="error-msg" id="err-quantity"></span>
+                  </div>
+
+                  <div class="form-group span-3">
+                    <label for="order-work-type">Tipo de servicio editorial *</label>
+                    <select id="order-work-type" name="workType" required>
+                      <option value="">Selecciona el tipo de trabajo editorial...</option>
+                      <option value="Edición y Producción de Libro">Edición y Producción de Libro</option>
+                      <option value="Impresión y Encuadernación Editorial">Impresión y Encuadernación Editorial</option>
+                      <option value="Diseño, Diagramación y Preprensa">Diseño, Diagramación y Preprensa</option>
+                      <option value="Revista o Publicación Institucional">Revista o Publicación Institucional</option>
+                      <option value="Memoria Institucional">Memoria Institucional</option>
+                    </select>
+                    <span class="error-msg" id="err-workType"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend><span class="legend-num">02</span> Características de producción</legend>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="order-paper">Papel interior *</label>
+                    <select id="order-paper" name="paper" required>
+                      <option value="">Selecciona el papel interior...</option>
+                      <option value="Bond Alisado 75 gr.">Bond Alisado 75 gr.</option>
+                      <option value="Bond Alisado 90 gr.">Bond Alisado 90 gr.</option>
+                      <option value="Book Cream / Ahuesado 80 gr.">Book Cream / Ahuesado 80 gr.</option>
+                      <option value="Couché Mate 115 gr.">Couché Mate 115 gr.</option>
+                      <option value="Couché Brillante 150 gr.">Couché Brillante 150 gr.</option>
+                      <option value="Papel Ecológico Reciclado 90 gr.">Papel Ecológico Reciclado 90 gr.</option>
+                    </select>
+                    <span class="error-msg" id="err-paper"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="order-service">Servicio editorial *</label>
+                    <select id="order-service" name="service" required>
+                      <option value="">Selecciona el servicio editorial...</option>
+                      <option value="Edición Integral + Diseño + Impresión">Edición Integral + Diseño + Impresión</option>
+                      <option value="Corrección de Estilo + Diagramación + Impresión">Corrección de Estilo + Diagramación + Impresión</option>
+                      <option value="Diseño de Portada + Diagramación + Impresión">Diseño de Portada + Diagramación + Impresión</option>
+                      <option value="Preprensa e Impresión Editorial">Preprensa e Impresión Editorial</option>
+                      <option value="Gestión ISBN + Depósito Legal + Impresión">Gestión ISBN + Depósito Legal + Impresión</option>
+                    </select>
+                    <span class="error-msg" id="err-service"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="order-finishes">Acabados *</label>
+                    <select id="order-finishes" name="finishes" required>
+                      <option value="">Selecciona los acabados...</option>
+                      <option value="Plastificado Mate">Plastificado Mate</option>
+                      <option value="Plastificado Brillante">Plastificado Brillante</option>
+                      <option value="Plastificado Mate + Barniz UV Sectorizado">Plastificado Mate + Barniz UV Sectorizado</option>
+                      <option value="Soft Touch + Hot Stamping Dorado/Plata">Soft Touch + Hot Stamping Dorado/Plata</option>
+                      <option value="Relieve en Seco + Solapas">Relieve en Seco + Solapas</option>
+                      <option value="Acabado Estándar">Acabado Estándar</option>
+                    </select>
+                    <span class="error-msg" id="err-finishes"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="order-binding">Tipo de encuadernación / encolado *</label>
+                    <select id="order-binding" name="binding" required>
+                      <option value="">Selecciona el tipo de encuadernación...</option>
+                      <option value="Encolado Hotmelt (Rústica Fresada)">Encolado Hotmelt (Rústica Fresada)</option>
+                      <option value="Rústica Cosida con Hilo Vegetal y Encolado">Rústica Cosida con Hilo Vegetal y Encolado</option>
+                      <option value="Tapa Dura Cartoné Cosido">Tapa Dura Cartoné Cosido</option>
+                      <option value="Engrapado a Caballo (Revista)">Engrapado a Caballo (Revista)</option>
+                      <option value="Anillado Doble Ring Metálico">Anillado Doble Ring Metálico</option>
+                    </select>
+                    <span class="error-msg" id="err-binding"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend><span class="legend-num">03</span> Información complementaria</legend>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="order-delivery-date">Fecha estimada de entrega solicitada *</label>
+                    <input type="date" id="order-delivery-date" name="deliveryDate" required />
+                    <span class="error-msg" id="err-deliveryDate"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="order-format">Formato referencial (Opcional)</label>
+                    <input type="text" id="order-format" name="format" placeholder="Ej. 15 x 21 cm (A5) / 17 x 24 cm" />
+                  </div>
+
+                  <div class="form-group span-2">
+                    <label for="order-notes">Notas adicionales</label>
+                    <textarea
+                      id="order-notes"
+                      name="notes"
+                      rows="4"
+                      placeholder="Indica detalles sobre páginas aproximadas, color o blanco y negro, entrega de originales o requerimientos especiales..."
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="button" id="btn-cancel-order" class="btn btn-ghost">
+                  <i data-lucide="x"></i>
+                  <span>CERRAR</span>
+                </button>
+                <button type="submit" id="btn-save-order" class="btn btn-primary">
+                  <i data-lucide="save"></i>
+                  <span>GUARDAR PEDIDO</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: SEGUIMIENTO DEL PEDIDO -->
+        <section id="section-seguimiento" class="view-section" aria-labelledby="seguimiento-heading">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">TRAZABILIDAD EN TIEMPO REAL</span>
+              <h2 id="seguimiento-heading" class="section-title">SEGUIMIENTO DEL PEDIDO</h2>
+            </div>
+
+            <div class="tracking-selector-box">
+              <label for="tracking-order-select">Pedido seleccionado:</label>
+              <div class="select-wrapper">
+                <i data-lucide="bookmark"></i>
+                <select id="tracking-order-select" aria-label="Seleccionar pedido para seguimiento"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracking-order-banner" id="tracking-banner">
+            <div class="banner-main">
+              <span class="order-code-pill" id="track-code">AR-2026-001</span>
+              <h3 id="track-title">Crónicas del Volcán Misti</h3>
+              <p id="track-meta">Servicio editorial • Cantidad de ejemplares</p>
+            </div>
+            <div class="banner-status">
+              <div class="readonly-badge" title="El avance es actualizado por el equipo técnico de Águila Real">
+                <i data-lucide="lock"></i>
+                <span>Solo consulta del cliente</span>
+              </div>
+              <div class="progress-summary">
+                <span class="progress-label">Avance global:</span>
+                <strong id="track-percent">60%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracking-workspace">
+            <div class="timeline-container">
+              <div class="timeline-header">
+                <h4>LÍNEA DE PRODUCCIÓN EDITORIAL</h4>
+                <span class="timeline-date" id="track-est-delivery">Entrega estimada: --/--/----</span>
+              </div>
+
+              <div id="editorial-timeline" class="editorial-timeline"></div>
+            </div>
+
+            <aside class="tracking-sidebar-info">
+              <div class="info-panel-card">
+                <div class="panel-card-header">
+                  <i data-lucide="help-circle"></i>
+                  <h3>¿CÓMO INTERPRETAR MI SEGUIMIENTO?</h3>
+                </div>
+                <ul class="guide-list">
+                  <li><i data-lucide="check-circle"></i><span>Revisa el estado actual de tu pedido.</span></li>
+                  <li><i data-lucide="check-circle"></i><span>Las etapas completadas indican los procesos finalizados.</span></li>
+                  <li><i data-lucide="radio"></i><span>La etapa resaltada representa el proceso en el que se encuentra tu trabajo.</span></li>
+                  <li><i data-lucide="clock"></i><span>Las etapas pendientes todavía no han comenzado.</span></li>
+                  <li><i data-lucide="refresh-cw"></i><span>Consulta periódicamente las actualizaciones.</span></li>
+                </ul>
+              </div>
+
+              <div class="info-panel-card">
+                <div class="panel-card-header">
+                  <i data-lucide="palette"></i>
+                  <h3>SIGNIFICADO DE LOS ESTADOS</h3>
+                </div>
+                <ul class="legend-list" id="stages-color-legend"></ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 5: DETALLE DEL PEDIDO -->
+        <section id="section-detalle" class="view-section" aria-labelledby="detalle-heading">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">FICHA TÉCNICA EDITORIAL</span>
+              <h2 id="detalle-heading" class="section-title">DETALLE DEL PEDIDO</h2>
+            </div>
+
+            <div class="detail-header-actions">
+              <button class="btn btn-ghost" data-navigate="historial">
+                <i data-lucide="arrow-left"></i>
+                <span>Regresar al historial</span>
+              </button>
+              <button class="btn btn-primary" id="detail-go-tracking">
+                <i data-lucide="git-commit-horizontal"></i>
+                <span>Consultar seguimiento</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="detail-content-wrapper" class="detail-layout"></div>
+        </section>
+
+        <!-- SECCIÓN 6: PERFIL DE USUARIO -->
+        <section id="section-perfil" class="view-section" aria-labelledby="perfil-heading">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">CUENTA DE CLIENTE</span>
+              <h2 id="perfil-heading" class="section-title">PERFIL</h2>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-id-card">
+              <div class="id-card-banner">
+                <span>CREDENCIAL DE CLIENTE</span>
+                <span>AREQUIPA • PE</span>
+              </div>
+              <div class="id-card-body">
+                <div class="profile-avatar-large" id="profile-avatar-display">
+                  <span id="profile-initials">CM</span>
+                  <img id="profile-photo-img" src="" alt="Fotografía del usuario" class="hidden" />
+                </div>
+                <h3 id="profile-card-name">Carlos Mendoza</h3>
+                <p id="profile-card-company" class="profile-company">Ediciones del Sur S.A.C.</p>
+
+                <div class="profile-badges">
+                  <span class="badge-verified"><i data-lucide="badge-check"></i> Cuenta de Cliente</span>
+                </div>
+
+                <div class="profile-meta-list">
+                  <div class="meta-row">
+                    <span>Correo:</span>
+                    <strong id="profile-card-email">cmendoza@edicionesdelsur.pe</strong>
+                  </div>
+                  <div class="meta-row">
+                    <span>Teléfono:</span>
+                    <strong id="profile-card-phone">+51 958 412 890</strong>
+                  </div>
+                  <div class="meta-row">
+                    <span>Fecha de registro:</span>
+                    <strong id="profile-card-date">15/01/2026</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-edit-card">
+              <div class="card-subheader">
+                <h3>EDITAR INFORMACIÓN DE PERFIL</h3>
+                <p>Actualiza tus datos de contacto y fotografía o avatar.</p>
+              </div>
+
+              <form id="profile-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="prof-name">Nombre completo *</label>
+                    <input type="text" id="prof-name" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-email">Correo electrónico *</label>
+                    <input type="email" id="prof-email" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-phone">Número de teléfono *</label>
+                    <input type="tel" id="prof-phone" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-company">Empresa o institución (Opcional)</label>
+                    <input type="text" id="prof-company" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-avatar-url">URL de fotografía o avatar (Opcional)</label>
+                    <input type="url" id="prof-avatar-url" placeholder="https://ejemplo.com/avatar.jpg" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-reg-date">Fecha de registro</label>
+                    <input type="text" id="prof-reg-date" readonly class="input-readonly" />
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">
+                    <i data-lucide="check"></i>
+                    <span>GUARDAR PERFIL</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="app-footer">
+          <div class="footer-grid">
+            <img src="LOHJ.png" onerror="this.onerror=null;this.src='LOHJ.webp';" alt="Logo de Águila Real Publicidad Integral" class="footer-brand-logo brand-logo-target" />
+            <div class="footer-help">
+              <h4>¿NECESITAS AYUDA CON TU PEDIDO?</h4>
+              <p>Estamos disponibles para resolver tus consultas y brindarte información sobre nuestros servicios.</p>
+            </div>
+
+            <div class="footer-social">
+              <span class="social-label">CONTACTO DIRECTO</span>
+              <div class="social-icons">
+                <a href="#" id="footer-link-facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg>
+                </a>
+                <a href="#" id="footer-link-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a9.6 9.6 0 0 0-8.2 14.6L2.5 21l4.4-1.2A9.6 9.6 0 1 0 12 2.2zm0 17.3c-1.4 0-2.7-.4-3.9-1.1l-.3-.2-2.6.7.7-2.5-.2-.3A7.3 7.3 0 1 1 12 19.5zm4-5.5c-.2-.1-1.3-.7-1.5-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 3.9 3.4.5.2.9.3 1.2.4.5.2 1 .1 1.4.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.2-1s-.2-.2-.4-.3z"/></svg>
+                </a>
+                <a href="#" id="footer-link-email" aria-label="Correo electrónico" title="Correo electrónico">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.5 7v10h15V7L12 12.2zm0-2.1L19.2 7H4.8L12 10.1z"/></svg>
+                </a>
+                <a href="#" id="footer-link-location" target="_blank" rel="noopener noreferrer" aria-label="Ubicación" title="Ubicación">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="custom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Confirmación</h3>
+        <button id="modal-close-btn" class="icon-btn" aria-label="Cerrar ventana">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       1. CONFIGURACIÓN DE ENLACES DE CONTACTO Y REDES
+       ======================================================================== */
+    const COMPANY_CONFIG = {
+      facebookUrl: 'https://www.facebook.com/arpublicsrl?locale=es_LA',
+      whatsappNumber: '51999152888',
+      whatsappMessage: 'Hola Águila Real Publicidad Integral, deseo información sobre un pedido editorial.',
+      corporateEmail: 'arpublicsrl@gmail.com',
+      locationUrl: 'https://www.google.com/maps/search/?api=1&query=Calle+Nueva+327+2do+Piso+221%2C+Arequipa%2C+Arequipa%2C+Peru'
+    };
+
+    /* ========================================================================
+       2. LAS 5 ETAPAS DE SEGUIMIENTO DE PEDIDOS:
+          CONTRATO, EDICIÓN, DISEÑO, IMPRESIÓN Y ENTREGA
+       ======================================================================== */
+    const EDITORIAL_STAGES = [
+      {
+        id: 1,
+        key: 'CONTRATO',
+        label: 'CONTRATO',
+        color: '#8B5CF6',
+        colorName: 'Violeta',
+        icon: 'file-signature',
+        description: 'Aprobación de términos, presupuesto y orden de trabajo.',
+        legendDesc: 'Acuerdo aprobado y programación de producción.'
+      },
+      {
+        id: 2,
+        key: 'EDICIÓN',
+        label: 'EDICIÓN',
+        color: '#EA580C',
+        colorName: 'Naranja',
+        icon: 'pen-tool',
+        description: 'Corrección y preparación editorial del contenido.',
+        legendDesc: 'Trabajo editorial y corrección en curso.'
+      },
+      {
+        id: 3,
+        key: 'DISEÑO',
+        label: 'DISEÑO',
+        color: '#EAB308',
+        colorName: 'Amarillo',
+        icon: 'layout-template',
+        description: 'Diagramación, portada y ajuste de artes finales.',
+        legendDesc: 'Diseño editorial y maquetación del proyecto.'
+      },
+      {
+        id: 4,
+        key: 'IMPRESIÓN',
+        label: 'IMPRESIÓN',
+        color: '#EC4899',
+        colorName: 'Rosado',
+        icon: 'printer',
+        description: 'Impresión, acabados y encolado de ejemplares.',
+        legendDesc: 'Tiraje, acabados y encolado en proceso.'
+      },
+      {
+        id: 5,
+        key: 'ENTREGA',
+        label: 'ENTREGA',
+        color: '#10B981',
+        colorName: 'Verde',
+        icon: 'package-check',
+        description: 'Verificación final y entrega del pedido al cliente.',
+        legendDesc: 'Pedido finalizado y entregado.'
+      }
+    ];
+
+    /* ========================================================================
+       3. PEDIDOS INICIALES (4 TOTAL: 3 EN PROCESO, 1 ENTREGADO)
+       ======================================================================== */
+    const SEED_ORDERS = [
+      {
+        code: 'AR-2026-001',
+        title: 'Crónicas del Volcán Misti – Edición Conmemorativa',
+        workType: 'Edición y Producción de Libro',
+        quantity: 500,
+        paper: 'Book Cream / Ahuesado 80 gr.',
+        service: 'Edición Integral + Diseño + Impresión',
+        finishes: 'Soft Touch + Hot Stamping Dorado/Plata',
+        binding: 'Rústica Cosida con Hilo Vegetal y Encolado',
+        requestDate: '2026-11-05',
+        deliveryDate: '2026-12-28',
+        format: '15 x 21 cm (A5)',
+        notes: 'Edición especial con guardas personalizadas y control de encolado.',
+        currentStageIndex: 1,
+        customPercent: 57,
+        stageDates: {
+          1: '05/11/2026',
+          2: 'En curso',
+          3: 'Pendiente',
+          4: 'Pendiente',
+          5: 'Pendiente'
+        },
+        isRecent: true
+      },
+      {
+        code: 'AR-2026-002',
+        title: 'Historia Arquitectónica del Sillar en Arequipa',
+        workType: 'Edición y Producción de Libro',
+        quantity: 1000,
+        paper: 'Couché Mate 115 gr.',
+        service: 'Edición Integral + Diseño + Impresión',
+        finishes: 'Plastificado Mate + Barniz UV Sectorizado',
+        binding: 'Encolado Hotmelt (Rústica Fresada)',
+        requestDate: '2026-10-12',
+        deliveryDate: '2026-12-18',
+        format: '21 x 28 cm',
+        notes: 'Incluye láminas fotográficas a color y pliegos centrales.',
+        currentStageIndex: 4,
+        customPercent: 100,
+        stageDates: {
+          1: '12/10/2026',
+          2: '20/10/2026',
+          3: '04/11/2026',
+          4: '22/11/2026',
+          5: '10/12/2026'
+        },
+        isRecent: false
+      },
+      {
+        code: 'AR-2026-003',
+        title: 'Memoria Institucional – UCSM',
+        workType: 'Memoria Institucional',
+        quantity: 350,
+        paper: 'Couché Brillante 150 gr.',
+        service: 'Diseño de Portada + Diagramación + Impresión',
+        finishes: 'Plastificado Brillante',
+        binding: 'Encolado Hotmelt (Rústica Fresada)',
+        requestDate: '2026-11-28',
+        deliveryDate: '2026-12-30',
+        format: '20 x 26 cm',
+        notes: 'Contrato aprobado y programación editorial.',
+        currentStageIndex: 0,
+        customPercent: 20,
+        stageDates: {
+          1: '28/11/2026',
+          2: 'Pendiente',
+          3: 'Pendiente',
+          4: 'Pendiente',
+          5: 'Pendiente'
+        },
+        isRecent: false
+      },
+      {
+        code: 'AR-2026-004',
+        title: 'Antología Literaria del Sur Peruano',
+        workType: 'Edición y Producción de Libro',
+        quantity: 600,
+        paper: 'Bond Alisado 90 gr.',
+        service: 'Corrección de Estilo + Diagramación + Impresión',
+        finishes: 'Plastificado Mate',
+        binding: 'Rústica Cosida con Hilo Vegetal y Encolado',
+        requestDate: '2026-11-18',
+        deliveryDate: '2026-12-24',
+        format: '17 x 24 cm',
+        notes: 'Maquetación de interiores y pruebas de impresión.',
+        currentStageIndex: 2,
+        stageDates: {
+          1: '18/11/2026',
+          2: '25/11/2026',
+          3: 'En curso',
+          4: 'Pendiente',
+          5: 'Pendiente'
+        },
+        isRecent: false
+      }
+    ];
+
+    const DEFAULT_PROFILE = {
+      name: 'Carlos Mendoza',
+      email: 'cmendoza@edicionesdelsur.pe',
+      phone: '+51 958 412 890',
+      company: 'Ediciones del Sur S.A.C.',
+      avatarUrl: '',
+      registeredDate: '15/01/2026'
+    };
+
+    /* ========================================================================
+       4. ALMACENAMIENTO LOCAL
+       ======================================================================== */
+    const StorageService = {
+      KEYS: {
+        ORDERS: 'control_real_orders_v3',
+        PROFILE: 'control_real_profile_v1'
+      },
+
+      init() {
+        if (!localStorage.getItem(this.KEYS.ORDERS)) {
+          localStorage.setItem(this.KEYS.ORDERS, JSON.stringify(SEED_ORDERS));
+        }
+        if (!localStorage.getItem(this.KEYS.PROFILE)) {
+          localStorage.setItem(this.KEYS.PROFILE, JSON.stringify(DEFAULT_PROFILE));
+        }
+      },
+
+      getOrders() {
+        return JSON.parse(localStorage.getItem(this.KEYS.ORDERS)) || [];
+      },
+
+      saveOrders(orders) {
+        localStorage.setItem(this.KEYS.ORDERS, JSON.stringify(orders));
+      },
+
+      getProfile() {
+        return JSON.parse(localStorage.getItem(this.KEYS.PROFILE)) || DEFAULT_PROFILE;
+      },
+
+      saveProfile(profile) {
+        localStorage.setItem(this.KEYS.PROFILE, JSON.stringify(profile));
+      }
+    };
+
+    /* ========================================================================
+       5. ESTADO Y UTILIDADES
+       ======================================================================== */
+    const AppState = {
+      activeSection: 'inicio',
+      selectedOrderCode: null,
+      quickTab: 'ALL',
+      entryRole: 'cliente'
+    };
+
+    function getStageInfo(stageIndex) {
+      return EDITORIAL_STAGES[stageIndex] || EDITORIAL_STAGES[0];
+    }
+
+    function calculateProgressPercent(orderOrIndex) {
+      if (typeof orderOrIndex === 'object' && orderOrIndex !== null) {
+        if (typeof orderOrIndex.customPercent === 'number') return orderOrIndex.customPercent;
+        return Math.round(((orderOrIndex.currentStageIndex + 1) / EDITORIAL_STAGES.length) * 100);
+      }
+      return Math.round(((orderOrIndex + 1) / EDITORIAL_STAGES.length) * 100);
+    }
+
+    function formatDateDisplay(dateStr) {
+      if (!dateStr) return '--/--/----';
+      if (dateStr.includes('/')) return dateStr;
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function generateUniqueOrderCode(orders) {
+      const year = new Date().getFullYear();
+      let maxNum = 0;
+      orders.forEach(o => {
+        const parts = o.code.split('-');
+        if (parts.length === 3) {
+          const n = parseInt(parts[2], 10);
+          if (!isNaN(n) && n > maxNum) maxNum = n;
+        }
+      });
+      return `AR-${year}-${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    function getInitials(name) {
+      return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('') || 'AR';
+    }
+
+    /* ========================================================================
+       6. NOTIFICACIONES Y MODAL
+       ======================================================================== */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+
+      const icons = {
+        success: 'check-circle-2',
+        warning: 'alert-triangle',
+        error: 'x-circle',
+        info: 'info'
+      };
+
+      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3500);
+    }
+
+    function openModal({ title, bodyHTML, buttons = [] }) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHTML;
+      const footer = document.getElementById('modal-footer');
+      footer.innerHTML = '';
+
+      buttons.forEach(cfg => {
+        const btn = document.createElement('button');
+        btn.className = `btn ${cfg.className || 'btn-secondary'}`;
+        btn.textContent = cfg.label;
+        btn.addEventListener('click', () => {
+          if (cfg.onClick) cfg.onClick();
+        });
+        footer.appendChild(btn);
+      });
+
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    /* ========================================================================
+       7. PANTALLA INICIAL SPLIT / LOGIN / APP SHELL
+       ======================================================================== */
+    function syncEntryRoleUI(selectedRole) {
+      AppState.entryRole = selectedRole === 'trabajador' ? 'trabajador' : 'cliente';
+      const cliBtn = document.getElementById('pill-select-cliente');
+      const trbBtn = document.getElementById('pill-select-trabajador');
+      if (cliBtn && trbBtn) {
+        cliBtn.classList.toggle('selected-cliente', AppState.entryRole === 'cliente');
+        trbBtn.classList.toggle('selected-trabajador', AppState.entryRole === 'trabajador');
+      }
+    }
+
+    function enterAppWithRole(selectedRole) {
+      const inputVal = (document.getElementById('entry-user-input')?.value || '').trim();
+      if (inputVal) {
+        const orders = StorageService.getOrders();
+        const foundOrder = orders.find(o => o.code.toLowerCase() === inputVal.toLowerCase());
+        if (foundOrder) {
+          AppState.selectedOrderCode = foundOrder.code;
+        } else {
+          const prof = StorageService.getProfile();
+          StorageService.saveProfile({ ...prof, name: inputVal });
+          renderProfileSection();
+        }
+      }
+
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      const roleToUse = selectedRole || AppState.entryRole || 'cliente';
+      const btn = document.querySelector(`[data-x-role="${roleToUse}"]`);
+      if (btn) btn.click();
+
+      navigateTo('inicio');
+    }
+
+    /* ========================================================================
+       8. NAVEGACIÓN SIN RECARGA
+       ======================================================================== */
+    function navigateTo(sectionId, orderCode = null) {
+      if (orderCode) AppState.selectedOrderCode = orderCode;
+
+      const orders = StorageService.getOrders();
+      if (!AppState.selectedOrderCode && orders.length > 0) {
+        AppState.selectedOrderCode = orders[0].code;
+      }
+
+      AppState.activeSection = sectionId;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.section === sectionId);
+      });
+
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `section-${sectionId}`);
+      });
+
+      if (sectionId === 'inicio') renderKPIs();
+      if (sectionId === 'historial') renderOrdersHistory();
+      if (sectionId === 'seguimiento') renderTrackingSection();
+      if (sectionId === 'detalle') renderOrderDetailSection();
+      if (sectionId === 'perfil') renderProfileSection();
+
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-overlay').classList.remove('open');
+    }
+
+    /* ========================================================================
+       9. INDICADORES EN INICIO
+       ======================================================================== */
+    function renderKPIs() {
+      const orders = StorageService.getOrders();
+      const total = orders.length;
+      const delivered = orders.filter(o => o.currentStageIndex === EDITORIAL_STAGES.length - 1).length;
+      const inProcess = total - delivered;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-process').textContent = inProcess;
+      document.getElementById('kpi-delivered').textContent = delivered;
+    }
+
+    /* ========================================================================
+       10. HISTORIAL / MIS PEDIDOS
+       ======================================================================== */
+    function renderOrdersHistory() {
+      const orders = StorageService.getOrders();
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const status = document.getElementById('filter-status').value;
+      const sort = document.getElementById('filter-sort').value;
+
+      const list = orders
+        .filter(order => {
+          const stage = getStageInfo(order.currentStageIndex);
+          const matchText = order.code.toLowerCase().includes(q) || order.title.toLowerCase().includes(q);
+          const matchStatus = status === 'ALL' || stage.key === status;
+          const isDone = order.currentStageIndex === EDITORIAL_STAGES.length - 1;
+          const matchQuick =
+            AppState.quickTab === 'ALL' ||
+            (AppState.quickTab === 'PROCESS' && !isDone) ||
+            (AppState.quickTab === 'DONE' && isDone);
+          return matchText && matchStatus && matchQuick;
+        })
+        .sort((a, b) => {
+          const dA = new Date(a.requestDate).getTime();
+          const dB = new Date(b.requestDate).getTime();
+          return sort === 'newest' ? dB - dA : dA - dB;
+        });
+
+      const grid = document.getElementById('orders-grid');
+      const empty = document.getElementById('orders-empty');
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.forEach(order => {
+        const stage = getStageInfo(order.currentStageIndex);
+        const percent = calculateProgressPercent(order);
+
+        const card = document.createElement('article');
+        card.className = 'order-card';
+        card.innerHTML = `
+          <div>
+            <div class="order-card-top">
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span class="order-code">${order.code}</span>
+                ${order.isRecent ? '<span class="recent-badge">RECIENTE</span>' : ''}
+              </div>
+              <span class="status-pill" style="background:${stage.color}22; color:${stage.color}; border:1px solid ${stage.color}55;">
+                ${stage.label}
+              </span>
+            </div>
+            <h3 class="order-card-title">${order.title}</h3>
+            <p class="order-card-service">${order.service}</p>
+          </div>
+
+          <div class="order-specs-mini">
+            <div class="spec-mini-item">
+              <span>Solicitud</span>
+              <strong>${formatDateDisplay(order.requestDate)}</strong>
+            </div>
+            <div class="spec-mini-item">
+              <span>Ejemplares</span>
+              <strong>${Number(order.quantity).toLocaleString('es-PE')}</strong>
+            </div>
+            <div class="spec-mini-item">
+              <span>Entrega est.</span>
+              <strong>${formatDateDisplay(order.deliveryDate)}</strong>
+            </div>
+          </div>
+
+          <div class="order-progress-wrap">
+            <div class="progress-header">
+              <span>Avance</span>
+              <strong>${percent}%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${percent}%; background-color:${stage.color};"></div>
+            </div>
+          </div>
+
+          <div class="order-card-actions">
+            <button class="btn btn-primary btn-sm btn-track-order" data-code="${order.code}">
+              <i data-lucide="git-commit-horizontal"></i>
+              <span>Ver seguimiento</span>
+            </button>
+            <button class="btn btn-secondary btn-sm btn-detail-order" data-code="${order.code}">
+              <i data-lucide="file-text"></i>
+              <span>Ver detalles</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.btn-track-order').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo('seguimiento', btn.dataset.code));
+      });
+      grid.querySelectorAll('.btn-detail-order').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo('detalle', btn.dataset.code));
+      });
+
+      lucide.createIcons();
+    }
+
+    /* ========================================================================
+       11. SOLICITAR / REGISTRAR NUEVO PEDIDO
+       ======================================================================== */
+    function initNewOrderForm() {
+      const form = document.getElementById('new-order-form');
+      document.getElementById('order-delivery-date').min = getTodayISO();
+
+      document.getElementById('btn-cancel-order').addEventListener('click', () => {
+        openModal({
+          title: 'Cerrar formulario',
+          bodyHTML: '<p>¿Deseas cerrar sin guardar el pedido?</p>',
+          buttons: [
+            { label: 'Seguir aquí', className: 'btn-ghost', onClick: closeModal },
+            {
+              label: 'Cerrar',
+              className: 'btn-primary',
+              onClick: () => {
+                form.reset();
+                clearOrderErrors();
+                closeModal();
+                navigateTo('historial');
+              }
+            }
+          ]
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateOrderForm()) {
+          showToast('Completa todos los campos obligatorios antes de guardar.', 'error');
+          return;
+        }
+
+        const orders = StorageService.getOrders();
+        const newCode = generateUniqueOrderCode(orders);
+        const todayISO = getTodayISO();
+        const todayFormatted = formatDateDisplay(todayISO);
+
+        const newOrder = {
+          code: newCode,
+          title: document.getElementById('order-title').value.trim(),
+          quantity: parseInt(document.getElementById('order-quantity').value, 10),
+          workType: document.getElementById('order-work-type').value,
+          paper: document.getElementById('order-paper').value,
+          service: document.getElementById('order-service').value,
+          finishes: document.getElementById('order-finishes').value,
+          binding: document.getElementById('order-binding').value,
+          deliveryDate: document.getElementById('order-delivery-date').value,
+          format: document.getElementById('order-format').value.trim() || 'Estándar',
+          notes: document.getElementById('order-notes').value.trim() || 'Sin notas adicionales.',
+          requestDate: todayISO,
+          currentStageIndex: 0,
+          stageDates: {
+            1: todayFormatted,
+            2: 'Pendiente',
+            3: 'Pendiente',
+            4: 'Pendiente',
+            5: 'Pendiente'
+          },
+          isRecent: true
+        };
+
+        const updated = [newOrder, ...orders.map(o => ({ ...o, isRecent: false }))];
+        StorageService.saveOrders(updated);
+        AppState.selectedOrderCode = newCode;
+
+        form.reset();
+        clearOrderErrors();
+        renderKPIs();
+
+        showToast(`Pedido ${newCode} guardado en estado CONTRATO.`, 'success');
+        navigateTo('historial');
+      });
+    }
+
+    function clearOrderErrors() {
+      document.querySelectorAll('.error-msg').forEach(el => (el.textContent = ''));
+      document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+    }
+
+    function validateOrderForm() {
+      clearOrderErrors();
+      let ok = true;
+
+      const fields = [
+        { id: 'order-title', err: 'err-title', msg: 'Campo obligatorio.' },
+        { id: 'order-quantity', err: 'err-quantity', msg: 'Ingresa una cantidad mayor a 0.' },
+        { id: 'order-work-type', err: 'err-workType', msg: 'Selecciona un tipo de servicio editorial.' },
+        { id: 'order-paper', err: 'err-paper', msg: 'Selecciona el papel interior.' },
+        { id: 'order-service', err: 'err-service', msg: 'Selecciona el servicio editorial.' },
+        { id: 'order-finishes', err: 'err-finishes', msg: 'Selecciona los acabados.' },
+        { id: 'order-binding', err: 'err-binding', msg: 'Selecciona el tipo de encuadernación.' },
+        { id: 'order-delivery-date', err: 'err-deliveryDate', msg: 'Selecciona la fecha estimada de entrega.' }
+      ];
+
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const val = el.value.trim();
+        if (!val || (f.id === 'order-quantity' && Number(val) <= 0)) {
+          el.classList.add('invalid');
+          document.getElementById(f.err).textContent = f.msg;
+          ok = false;
+        }
+      });
+
+      return ok;
+    }
+
+    /* ========================================================================
+       12. SEGUIMIENTO DEL PEDIDO (5 ETAPAS: CONTRATO, EDICIÓN, DISEÑO, IMPRESIÓN, ENTREGA)
+       ======================================================================== */
+    function renderTrackingSection() {
+      const orders = StorageService.getOrders();
+      const select = document.getElementById('tracking-order-select');
+      select.innerHTML = '';
+
+      orders.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o.code;
+        opt.textContent = `${o.code} — ${o.title}`;
+        select.appendChild(opt);
+      });
+
+      if (orders.length === 0) return;
+
+      if (!orders.some(o => o.code === AppState.selectedOrderCode)) {
+        AppState.selectedOrderCode = orders[0].code;
+      }
+      select.value = AppState.selectedOrderCode;
+
+      const order = orders.find(o => o.code === AppState.selectedOrderCode);
+      const percent = calculateProgressPercent(order);
+
+      document.getElementById('track-code').textContent = order.code;
+      document.getElementById('track-title').textContent = order.title;
+      document.getElementById('track-meta').textContent = `${order.service} • ${Number(order.quantity).toLocaleString('es-PE')} ejemplares`;
+      document.getElementById('track-percent').textContent = `${percent}%`;
+      document.getElementById('track-est-delivery').textContent = `Entrega estimada: ${formatDateDisplay(order.deliveryDate)}`;
+
+      const timeline = document.getElementById('editorial-timeline');
+      timeline.innerHTML = '';
+
+      EDITORIAL_STAGES.forEach((stage, idx) => {
+        let stateClass = 'pending';
+        let stateLabel = 'Pendiente';
+
+        if (idx < order.currentStageIndex) {
+          stateClass = 'completed';
+          stateLabel = 'Completada';
+        } else if (idx === order.currentStageIndex) {
+          stateClass = 'current';
+          stateLabel = 'Etapa actual';
+        }
+
+        const dateText = order.stageDates?.[stage.id] || 'Pendiente';
+
+        const step = document.createElement('div');
+        step.className = `timeline-step ${stateClass}`;
+        step.style.setProperty('--step-color', stage.color);
+        step.innerHTML = `
+          <div class="step-circle">
+            <i data-lucide="${stage.icon}"></i>
+          </div>
+          <div class="step-body">
+            <div class="step-name">${stage.id}. ${stage.label}</div>
+            <span class="step-state-tag">${stateLabel}</span>
+            <div class="step-date">${dateText}</div>
+            <p class="step-desc">${stage.description}</p>
+          </div>
+        `;
+        timeline.appendChild(step);
+      });
+
+      const legend = document.getElementById('stages-color-legend');
+      legend.innerHTML = '';
+      EDITORIAL_STAGES.forEach(stage => {
+        const li = document.createElement('li');
+        li.className = 'legend-item';
+        li.innerHTML = `
+          <span class="legend-dot" style="background-color:${stage.color};"></span>
+          <div class="legend-text">
+            <strong>${stage.label} (${stage.colorName})</strong>
+            <span>${stage.legendDesc}</span>
+          </div>
+        `;
+        legend.appendChild(li);
+      });
+
+      lucide.createIcons();
+    }
+
+    /* ========================================================================
+       13. DETALLE DEL PEDIDO
+       ======================================================================== */
+    function renderOrderDetailSection() {
+      const orders = StorageService.getOrders();
+      if (orders.length === 0) return;
+
+      if (!orders.some(o => o.code === AppState.selectedOrderCode)) {
+        AppState.selectedOrderCode = orders[0].code;
+      }
+
+      const order = orders.find(o => o.code === AppState.selectedOrderCode);
+      const stage = getStageInfo(order.currentStageIndex);
+      const percent = calculateProgressPercent(order);
+
+      document.getElementById('detail-go-tracking').onclick = () => navigateTo('seguimiento', order.code);
+
+      const wrapper = document.getElementById('detail-content-wrapper');
+      wrapper.innerHTML = `
+        <div class="detail-main-card">
+          <div class="detail-top-meta">
+            <div>
+              <span class="order-code">${order.code}</span>
+              <h3>${order.title}</h3>
+            </div>
+            <span class="status-pill" style="background:${stage.color}22; color:${stage.color}; border:1px solid ${stage.color}55;">
+              ${stage.id}. ${stage.label}
+            </span>
+          </div>
+
+          <div class="detail-specs-grid">
+            <div class="detail-field">
+              <span>Fecha de solicitud</span>
+              <strong>${formatDateDisplay(order.requestDate)}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Fecha estimada de entrega</span>
+              <strong>${formatDateDisplay(order.deliveryDate)}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Cantidad de ejemplares</span>
+              <strong>${Number(order.quantity).toLocaleString('es-PE')}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Papel interior</span>
+              <strong>${order.paper}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Servicio editorial</span>
+              <strong>${order.service}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Acabados</span>
+              <strong>${order.finishes}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Encuadernación / Encolado</span>
+              <strong>${order.binding}</strong>
+            </div>
+            <div class="detail-field">
+              <span>Estado actual</span>
+              <strong style="color:${stage.color};">${stage.label}</strong>
+            </div>
+          </div>
+
+          <div class="detail-notes-box">
+            <span>NOTAS ADICIONALES</span>
+            <p>${order.notes}</p>
+          </div>
+        </div>
+
+        <aside class="production-summary-card">
+          <h4>RESUMEN DE PRODUCCIÓN</h4>
+          <p class="summary-subtitle">Consolidado de avance para la orden ${order.code}.</p>
+
+          <ul class="summary-checklist">
+            <li>
+              <span>Etapa actual</span>
+              <strong style="color:${stage.color};">${stage.label}</strong>
+            </li>
+            <li>
+              <span>Porcentaje de avance</span>
+              <strong>${percent}%</strong>
+            </li>
+            <li>
+              <span>Etapas completadas</span>
+              <strong>${order.currentStageIndex} de ${EDITORIAL_STAGES.length}</strong>
+            </li>
+          </ul>
+
+          <div class="order-progress-wrap" style="margin-bottom:1.4rem;">
+            <div class="progress-header">
+              <span>Progreso</span>
+              <strong>${percent}%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${percent}%; background-color:${stage.color};"></div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" id="detail-summary-track">
+            <i data-lucide="git-commit-horizontal"></i>
+            <span>Consultar seguimiento</span>
+          </button>
+        </aside>
+      `;
+
+      document.getElementById('detail-summary-track').addEventListener('click', () => {
+        navigateTo('seguimiento', order.code);
+      });
+
+      lucide.createIcons();
+    }
+
+    /* ========================================================================
+       14. PERFIL DE USUARIO
+       ======================================================================== */
+    function renderProfileSection() {
+      const profile = StorageService.getProfile();
+      const initials = getInitials(profile.name);
+
+      document.getElementById('sidebar-user-name').textContent = profile.name;
+      document.getElementById('sidebar-avatar').textContent = initials;
+
+      document.getElementById('profile-card-name').textContent = profile.name;
+      document.getElementById('profile-card-company').textContent = profile.company || 'Particular';
+      document.getElementById('profile-card-email').textContent = profile.email;
+      document.getElementById('profile-card-phone').textContent = profile.phone;
+      document.getElementById('profile-card-date').textContent = profile.registeredDate;
+      document.getElementById('profile-initials').textContent = initials;
+
+      const img = document.getElementById('profile-photo-img');
+      const initSpan = document.getElementById('profile-initials');
+
+      if (profile.avatarUrl) {
+        img.src = profile.avatarUrl;
+        img.classList.remove('hidden');
+        initSpan.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        initSpan.classList.remove('hidden');
+      }
+
+      document.getElementById('prof-name').value = profile.name;
+      document.getElementById('prof-email').value = profile.email;
+      document.getElementById('prof-phone').value = profile.phone;
+      document.getElementById('prof-company').value = profile.company || '';
+      document.getElementById('prof-avatar-url').value = profile.avatarUrl || '';
+      document.getElementById('prof-reg-date').value = profile.registeredDate;
+    }
+
+    function initProfileForm() {
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('prof-name').value.trim();
+        const email = document.getElementById('prof-email').value.trim();
+        const phone = document.getElementById('prof-phone').value.trim();
+
+        if (!name || !email || !phone) {
+          showToast('Completa nombre, correo y teléfono.', 'error');
+          return;
+        }
+
+        const current = StorageService.getProfile();
+        StorageService.saveProfile({
+          ...current,
+          name,
+          email,
+          phone,
+          company: document.getElementById('prof-company').value.trim(),
+          avatarUrl: document.getElementById('prof-avatar-url').value.trim()
+        });
+
+        renderProfileSection();
+        showToast('Perfil guardado correctamente.', 'success');
+      });
+    }
+
+    /* ========================================================================
+       15. INICIALIZACIÓN GENERAL
+       ======================================================================== */
+    function initContactLinks() {
+      const waUrl = `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodeURIComponent(COMPANY_CONFIG.whatsappMessage)}`;
+      document.getElementById('sidebar-whatsapp-btn').href = waUrl;
+      document.getElementById('footer-link-whatsapp').href = waUrl;
+      document.getElementById('footer-link-facebook').href = COMPANY_CONFIG.facebookUrl;
+      document.getElementById('footer-link-email').href = `mailto:${COMPANY_CONFIG.corporateEmail}`;
+      document.getElementById('footer-link-location').href = COMPANY_CONFIG.locationUrl;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      StorageService.init();
+      initContactLinks();
+
+      document.getElementById('pill-select-cliente').addEventListener('click', () => {
+        syncEntryRoleUI('cliente');
+      });
+
+      document.getElementById('pill-select-trabajador').addEventListener('click', () => {
+        syncEntryRoleUI('trabajador');
+      });
+
+      document.getElementById('btn-go-login-screen').addEventListener('click', () => {
+        enterAppWithRole(AppState.entryRole);
+      });
+
+      document.getElementById('btn-quick-enter').addEventListener('click', () => {
+        document.getElementById('screen-welcome').classList.add('hidden');
+        document.getElementById('screen-login').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-back-welcome').addEventListener('click', () => {
+        document.getElementById('screen-login').classList.add('hidden');
+        document.getElementById('screen-welcome').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-login-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          enterAppWithRole(btn.dataset.loginRole);
+        });
+      });
+
+      document.getElementById('btn-logout-screen').addEventListener('click', () => {
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('screen-login').classList.add('hidden');
+        document.getElementById('screen-welcome').classList.remove('hidden');
+        closeMobileSidebar();
+      });
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.section));
+      });
+
+      document.querySelectorAll('[data-navigate]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.navigate));
+      });
+
+      document.querySelector('.sidebar-profile-card').addEventListener('click', () => navigateTo('perfil'));
+
+      document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebar-overlay').classList.add('open');
+      });
+      document.getElementById('mobile-menu-close').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-overlay').addEventListener('click', closeMobileSidebar);
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('custom-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'custom-modal') closeModal();
+      });
+
+      document.querySelectorAll('[data-quick-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[data-quick-tab]').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          AppState.quickTab = tab.dataset.quickTab;
+          renderOrdersHistory();
+        });
+      });
+
+      document.getElementById('filter-search').addEventListener('input', renderOrdersHistory);
+      document.getElementById('filter-status').addEventListener('change', renderOrdersHistory);
+      document.getElementById('filter-sort').addEventListener('change', renderOrdersHistory);
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        document.getElementById('filter-search').value = '';
+        document.getElementById('filter-status').value = 'ALL';
+        document.getElementById('filter-sort').value = 'newest';
+        AppState.quickTab = 'ALL';
+        document.querySelectorAll('[data-quick-tab]').forEach(t => {
+          t.classList.toggle('active', t.dataset.quickTab === 'ALL');
+        });
+        renderOrdersHistory();
+      });
+
+      document.getElementById('tracking-order-select').addEventListener('change', (e) => {
+        AppState.selectedOrderCode = e.target.value;
+        renderTrackingSection();
+      });
+
+      initNewOrderForm();
+      initProfileForm();
+
+      renderKPIs();
+      renderProfileSection();
+
+      lucide.createIcons();
+    });
+  </script>
+
+  <script>
+/* ========================================================================
+   EXTENSIONES v2 — ROLES (Cliente / Trabajador) + PERFIL FUNCIONAL
+   ======================================================================== */
+(function () {
+  'use strict';
+
+  var ROLE_KEY = 'control_real_role_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var PRIORITIES = { normal: 'Prioridad normal', alta: 'Prioridad alta', urgente: 'URGENTE' };
+  var role = 'cliente';
+  try { role = localStorage.getItem(ROLE_KEY) === 'trabajador' ? 'trabajador' : 'cliente'; } catch (e) {}
+  var isWorker = function () { return role === 'trabajador'; };
+
+  function todayDisplay() {
+    var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+  function stamp() { return new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }); }
+  function toast(msg, type) { if (typeof showToast === 'function') showToast(msg, type || 'info'); }
+
+  window.__shrinkImage = function (file, max, quality, square, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var sw = im.width, sh = im.height, sx = 0, sy = 0;
+        if (square) { var m = Math.min(sw, sh); sx = (sw - m) / 2; sy = (sh - m) / 2; sw = sh = m; }
+        var r = Math.min(1, max / Math.max(sw, sh)), c = document.createElement('canvas');
+        c.width = Math.round(sw * r); c.height = Math.round(sh * r);
+        c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', quality));
+      };
+      im.onerror = function () { cb(fr.result); };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  };
+
+  function getOrder(code) { return StorageService.getOrders().find(function (o) { return o.code === code; }); }
+
+  function mutate(code, fn, okMsg) {
+    var orders = StorageService.getOrders(), o = orders.find(function (x) { return x.code === code; });
+    if (!o) return;
+    o.followUps = o.followUps || [];
+    fn(o);
+    try { StorageService.saveOrders(orders); } catch (e) { toast('No se pudo guardar el cambio (almacenamiento lleno).', 'error'); return; }
+    refreshViews();
+    if (okMsg) toast(okMsg, 'success');
+  }
+
+  function logEntry(o, text, pub) {
+    o.followUps.push({ id: Date.now() + Math.random(), ts: stamp(), text: text, pub: !!pub, auto: true });
+  }
+
+  function setStage(code, idx) {
+    var max = EDITORIAL_STAGES.length - 1;
+    idx = Math.max(0, Math.min(max, idx));
+    mutate(code, function (o) {
+      var prev = o.currentStageIndex;
+      if (prev === idx) return;
+      delete o.customPercent;
+      o.stageDates = o.stageDates || {};
+      if (idx > prev) { for (var i = prev + 1; i <= idx; i++) if (!o.stageDates[i + 1]) o.stageDates[i + 1] = todayDisplay(); }
+      else { for (var j = idx + 2; j <= max + 1; j++) delete o.stageDates[j]; }
+      o.currentStageIndex = idx;
+      logEntry(o, 'Estado: ' + getStageInfo(prev).label + ' → ' + getStageInfo(idx).label, true);
+    }, 'Estado actualizado a ' + getStageInfo(idx).label + '.');
+  }
+
+  function setPriority(code, p) {
+    mutate(code, function (o) { o.priority = p; logEntry(o, 'Prioridad: ' + PRIORITIES[p], false); }, 'Prioridad: ' + PRIORITIES[p] + '.');
+  }
+
+  function addNote(code, text, pub) {
+    text = (text || '').trim();
+    if (!text) { toast('Escribe la nota antes de guardarla.', 'warning'); return false; }
+    mutate(code, function (o) { o.followUps.push({ id: Date.now(), ts: stamp(), text: text, pub: !!pub, auto: false }); }, 'Nota de seguimiento guardada.');
+    return true;
+  }
+
+  function flagsHTML(o) {
+    var h = '';
+    if (o.priority && o.priority !== 'normal') h += '<span class="x-flag ' + o.priority + '">' + PRIORITIES[o.priority] + '</span>';
+    if (o.incident && o.incident.active) h += '<span class="x-flag incidencia">⚠ Incidencia</span>';
+    return h ? '<div class="x-flags">' + h + '</div>' : '';
+  }
+
+  function controlsHTML(o) {
+    var opts = EDITORIAL_STAGES.map(function (s, i) {
+      return '<option value="' + i + '"' + (i === o.currentStageIndex ? ' selected' : '') + '>' + s.id + '. ' + s.label + '</option>';
+    }).join('');
+    var pr = Object.keys(PRIORITIES).map(function (k) {
+      return '<option value="' + k + '"' + ((o.priority || 'normal') === k ? ' selected' : '') + '>' + PRIORITIES[k] + '</option>';
+    }).join('');
+    var inc = o.incident && o.incident.active;
+    return '<div class="x-worker-tools worker-only" data-code="' + esc(o.code) + '">' +
+      '<div class="x-wt-row"><button type="button" class="x-b" data-x-act="prev"' + (o.currentStageIndex <= 0 ? ' disabled' : '') + ' title="Retroceder una etapa">‹ Atrás</button>' +
+      '<select data-x-stage aria-label="Cambiar estado del pedido">' + opts + '</select>' +
+      '<button type="button" class="x-b go" data-x-act="next"' + (o.currentStageIndex >= EDITORIAL_STAGES.length - 1 ? ' disabled' : '') + ' title="Avanzar a la siguiente etapa">Avanzar ›</button></div>' +
+      '<div class="x-wt-row"><select data-x-prio aria-label="Prioridad">' + pr + '</select>' +
+      '<button type="button" class="x-b warn' + (inc ? ' on' : '') + '" data-x-act="incident">⚠ ' + (inc ? 'Incidencia' : 'Marcar') + '</button>' +
+      '<button type="button" class="x-b" data-x-act="note">+ Nota</button></div></div>';
+  }
+
+  function notesHTML(o, worker) {
+    var list = (o.followUps || []).filter(function (n) { return worker || n.pub; }).slice().reverse();
+    if (!list.length) return '<p style="color:var(--text-muted);font-size:.85rem">Sin novedades registradas.</p>';
+    return '<ul class="x-notes">' + list.map(function (n) {
+      return '<li class="' + (n.pub ? '' : 'int') + '"><small>' + esc(n.ts) + (worker ? '<span class="tag">' + (n.pub ? 'VISIBLE AL CLIENTE' : 'INTERNA') + '</span>' : '') + '</small>' + esc(n.text) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function decorateHistory() {
+    document.querySelectorAll('#orders-grid .order-card').forEach(function (card) {
+      var codeEl = card.querySelector('.order-code'); if (!codeEl) return;
+      var o = getOrder(codeEl.textContent.trim()); if (!o) return;
+      card.classList.add('x-prio-' + (o.priority || 'normal'));
+      var anchor = card.querySelector('.order-card-actions'); if (!anchor) return;
+      var flags = flagsHTML(o);
+      anchor.insertAdjacentHTML('beforebegin', flags + controlsHTML(o));
+    });
+  }
+
+  function decorateTracking() {
+    var box = $('tracking-order-select') && $('tracking-order-select').closest('.tracking-selector-box');
+    if (!box) return;
+    var host = $('x-tracking-ops');
+    if (!host) { host = document.createElement('div'); host.id = 'x-tracking-ops'; box.insertAdjacentElement('afterend', host); }
+    var o = getOrder(AppState.selectedOrderCode);
+    host.innerHTML = o ? '<div class="x-panel ops worker-only"><h4>Gestión del pedido ' + esc(o.code) + '</h4>' + controlsHTML(o) + '</div>' + (flagsHTML(o) ? '<div style="margin-top:.7rem">' + flagsHTML(o) + '</div>' : '') : '';
+  }
+
+  function decorateDetail() {
+    var wrap = $('detail-content-wrapper'); if (!wrap) return;
+    var host = $('x-detail-ops');
+    if (!host) { host = document.createElement('div'); host.id = 'x-detail-ops'; wrap.insertAdjacentElement('afterend', host); }
+    var o = getOrder(AppState.selectedOrderCode);
+    if (!o) { host.innerHTML = ''; return; }
+    var h = flagsHTML(o);
+    if (o.incident && o.incident.active) h += '<div class="x-incident-box" style="margin-top:.8rem"><b>Incidencia reportada:</b> ' + esc(o.incident.text || 'Sin detalle.') + '</div>';
+    h += '<div class="x-panel"><h4>Novedades del taller</h4>' + notesHTML(o, false) + '</div>';
+    h += '<div class="x-panel ops worker-only"><h4>Gestión interna · ' + esc(o.code) + '</h4>' + controlsHTML(o) +
+      '<h4 style="margin-top:1rem">Agregar nota de seguimiento</h4>' +
+      '<textarea id="x-note-text" placeholder="Ej. Pruebas de color aprobadas, falta confirmar portada…"></textarea>' +
+      '<label class="x-check"><input type="checkbox" id="x-note-pub"> Visible para el cliente</label>' +
+      '<button type="button" class="x-b go" data-x-act="addnote" data-code="' + esc(o.code) + '">Guardar nota</button>' +
+      '<h4 style="margin-top:1rem">Historial interno</h4>' + notesHTML(o, true) + '</div>';
+    host.innerHTML = h;
+  }
+
+  function updateOps() {
+    var host = $('x-ops'); if (!host) return;
+    var orders = StorageService.getOrders();
+    var inc = orders.filter(function (o) { return o.incident && o.incident.active; }).length;
+    var urg = orders.filter(function (o) { return o.priority === 'urgente' && o.currentStageIndex < EDITORIAL_STAGES.length - 1; }).length;
+    var late = orders.filter(function (o) { return o.currentStageIndex < EDITORIAL_STAGES.length - 1 && o.deliveryDate && new Date(o.deliveryDate) < new Date(new Date().toDateString()); }).length;
+    host.innerHTML = '<div><strong>' + inc + '</strong><span>Incidencias abiertas</span></div><div><strong>' + urg + '</strong><span>Pedidos urgentes</span></div><div><strong>' + late + '</strong><span>Con entrega vencida</span></div>';
+  }
+
+  function refreshViews() {
+    renderKPIs();
+    var s = AppState.activeSection;
+    if (s === 'historial') renderOrdersHistory();
+    if (s === 'seguimiento') renderTrackingSection();
+    if (s === 'detalle') renderOrderDetailSection();
+  }
+
+  function wrap(name, after) {
+    var orig = window[name]; if (typeof orig !== 'function') return;
+    window[name] = function () { var r = orig.apply(this, arguments); try { after(); } catch (e) { console.error(name, e); } return r; };
+  }
+  wrap('renderOrdersHistory', decorateHistory);
+  wrap('renderTrackingSection', decorateTracking);
+  wrap('renderOrderDetailSection', decorateDetail);
+  wrap('renderKPIs', updateOps);
+  wrap('renderProfileSection', profileExtras);
+
+  document.addEventListener('click', function (e) {
+    var rb = e.target.closest('[data-x-role]');
+    if (rb) { setRole(rb.getAttribute('data-x-role')); return; }
+    var b = e.target.closest('[data-x-act]'); if (!b) return;
+    var box = b.closest('[data-code]'); var code = (box && box.getAttribute('data-code')) || b.getAttribute('data-code');
+    var o = code && getOrder(code); if (!o) return;
+    var act = b.getAttribute('data-x-act');
+    if (act === 'prev') setStage(code, o.currentStageIndex - 1);
+    if (act === 'next') setStage(code, o.currentStageIndex + 1);
+    if (act === 'note') openNoteModal(code);
+    if (act === 'incident') openIncidentModal(code);
+    if (act === 'addnote') { var t = $('x-note-text'); if (t) addNote(code, t.value, $('x-note-pub').checked); }
+  });
+
+  document.addEventListener('change', function (e) {
+    var box = e.target.closest('.x-worker-tools'); if (!box) return;
+    var code = box.getAttribute('data-code');
+    if (e.target.hasAttribute('data-x-stage')) setStage(code, Number(e.target.value));
+    if (e.target.hasAttribute('data-x-prio')) setPriority(code, e.target.value);
+  });
+
+  function openNoteModal(code) {
+    openModal({
+      title: 'Nota de seguimiento · ' + code,
+      bodyHTML: '<textarea id="x-m-note" class="x-modal-field" placeholder="Escribe la novedad del pedido…"></textarea>' +
+                '<label class="x-check"><input type="checkbox" id="x-m-pub"> Visible para el cliente</label>',
+      buttons: [
+        { label: 'Cancelar', className: 'btn-ghost', onClick: closeModal },
+        { label: 'Guardar nota', className: 'btn-primary', onClick: function () { if (addNote(code, $('x-m-note').value, $('x-m-pub').checked)) closeModal(); } }
+      ]
+    });
+  }
+
+  function openIncidentModal(code) {
+    var o = getOrder(code), active = o.incident && o.incident.active;
+    openModal({
+      title: (active ? 'Incidencia abierta · ' : 'Marcar incidencia · ') + code,
+      bodyHTML: '<textarea id="x-m-inc" class="x-modal-field" placeholder="Describe el problema (falta de material, error en archivo, retraso…)">' + esc(active ? o.incident.text : '') + '</textarea>',
+      buttons: [
+        { label: 'Cancelar', className: 'btn-ghost', onClick: closeModal },
+        active ? { label: 'Resolver incidencia', className: 'btn-secondary', onClick: function () {
+          mutate(code, function (x) { x.incident = { active: false, text: x.incident.text }; logEntry(x, 'Incidencia resuelta', true); }, 'Incidencia resuelta.'); closeModal(); } } : null,
+        { label: active ? 'Actualizar' : 'Marcar incidencia', className: 'btn-primary', onClick: function () {
+          var txt = $('x-m-inc').value.trim();
+          if (!txt) { toast('Describe la incidencia.', 'warning'); return; }
+          mutate(code, function (x) { x.incident = { active: true, text: txt, ts: stamp() }; logEntry(x, 'Incidencia: ' + txt, true); }, 'Incidencia registrada.'); closeModal(); } }
+      ].filter(Boolean)
+    });
+  }
+
+  function setRole(r) {
+    role = r === 'trabajador' ? 'trabajador' : 'cliente';
+    try { localStorage.setItem(ROLE_KEY, role); } catch (e) {}
+    applyRole();
+    refreshViews();
+    toast(isWorker() ? 'Modo Trabajador activado.' : 'Modo Cliente activado.', 'success');
+  }
+
+  function applyRole() {
+    document.body.classList.toggle('role-worker', isWorker());
+    document.querySelectorAll('[data-x-role]').forEach(function (b) {
+      var on = b.getAttribute('data-x-role') === role; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    });
+    var eyebrow = document.querySelector('#section-perfil .section-eyebrow'); if (eyebrow) eyebrow.textContent = isWorker() ? 'CUENTA DE TRABAJADOR' : 'CUENTA DE CLIENTE';
+    var banner = document.querySelector('.id-card-banner span'); if (banner) banner.textContent = isWorker() ? 'CREDENCIAL DE TRABAJADOR' : 'CREDENCIAL DE CLIENTE';
+    var badge = document.querySelector('.badge-verified'); if (badge && badge.lastChild) badge.lastChild.textContent = isWorker() ? ' Cuenta de Trabajador' : ' Cuenta de Cliente';
+
+    var solHeading = $('solicitar-heading');
+    var formDynamicTitle = $('form-card-dynamic-title');
+    if (solHeading) solHeading.textContent = isWorker() ? 'REGISTRAR NUEVO PEDIDO' : 'SOLICITAR NUEVO PEDIDO';
+    if (formDynamicTitle) formDynamicTitle.textContent = isWorker() ? 'REGISTRAR NUEVO PEDIDO' : 'SOLICITAR NUEVO PEDIDO';
+
+    profileExtras();
+  }
+
+  var avatarData = null;
+
+  function roleLabel(p) { return (p && p.jobTitle) ? p.jobTitle : (isWorker() ? 'Trabajador' : 'Cliente'); }
+
+  function profileExtras() {
+    var p = StorageService.getProfile();
+    var initials = getInitials(p.name);
+    var url = p.avatarUrl || '';
+
+    var rl = document.querySelector('.profile-mini-role'); if (rl) rl.textContent = roleLabel(p);
+    var av = $('sidebar-avatar');
+    if (av) {
+      if (url) { av.classList.add('has-photo'); av.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")'; av.textContent = initials; }
+      else { av.classList.remove('has-photo'); av.style.backgroundImage = ''; av.textContent = initials; }
+    }
+    var jt = $('x-profile-jobtitle');
+    if (!jt && $('profile-card-company')) { jt = document.createElement('p'); jt.id = 'x-profile-jobtitle'; $('profile-card-company').insertAdjacentElement('afterend', jt); }
+    if (jt) { jt.textContent = p.jobTitle || ''; jt.style.display = p.jobTitle ? '' : 'none'; }
+
+    var bar = document.querySelector('#section-inicio .editorial-top-bar');
+    if (bar) {
+      var w = $('x-welcome');
+      if (!w) { w = document.createElement('span'); w.id = 'x-welcome'; w.className = 'x-welcome'; var tag = bar.querySelector('.edition-tag'); bar.insertBefore(w, tag); }
+      var first = (p.name || '').split(' ')[0];
+      w.innerHTML = '<span class="x-wa' + (url ? ' photo' : '') + '" ' + (url ? 'style="background-image:url(&quot;' + esc(url) + '&quot;)"' : '') + '>' + esc(initials) + '</span>' +
+                    '<span><b>Hola, ' + esc(first) + '</b> · ' + esc(roleLabel(p)) + (p.company ? ' · ' + esc(p.company) : '') + '</span>';
+    }
+
+    var fr = $('prof-role'); if (fr && document.activeElement !== fr) fr.value = p.jobTitle || '';
+    if (url.indexOf('data:') === 0) { avatarData = url; if ($('prof-avatar-url')) { $('prof-avatar-url').value = ''; $('prof-avatar-url').placeholder = 'Foto cargada desde tu equipo'; } }
+    else { avatarData = null; if ($('prof-avatar-url')) $('prof-avatar-url').placeholder = 'https://ejemplo.com/avatar.jpg'; }
+  }
+
+  function injectProfileFields() {
+    var form = $('profile-form'); if (!form || $('prof-role')) return;
+    var companyGroup = $('prof-company').closest('.form-group');
+    var roleGroup = document.createElement('div'); roleGroup.className = 'form-group';
+    roleGroup.innerHTML = '<label for="prof-role">Cargo / rol (Opcional)</label><input type="text" id="prof-role" placeholder="Ej. Jefe de Producción, Gerente Editorial…" />';
+    companyGroup.insertAdjacentElement('afterend', roleGroup);
+
+    var urlGroup = $('prof-avatar-url').closest('.form-group');
+    var fileGroup = document.createElement('div'); fileGroup.className = 'form-group';
+    fileGroup.innerHTML = '<label for="prof-avatar-file">Subir fotografía desde tu equipo</label><div class="x-file-row"><input type="file" id="prof-avatar-file" accept="image/*" /><button type="button" class="btn btn-ghost btn-sm" id="prof-avatar-clear">Quitar foto</button></div>';
+    urlGroup.insertAdjacentElement('afterend', fileGroup);
+
+    $('prof-avatar-file').addEventListener('change', function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      window.__shrinkImage(f, 256, 0.85, true, function (data) {
+        avatarData = data; $('prof-avatar-url').value = '';
+        var img = $('profile-photo-img'); img.src = data; img.classList.remove('hidden'); $('profile-initials').classList.add('hidden');
+        toast('Foto lista. Pulsa "Guardar cambios" para aplicarla.', 'info');
+      });
+    });
+    $('prof-avatar-clear').addEventListener('click', function () {
+      avatarData = null; $('prof-avatar-url').value = ''; $('prof-avatar-file').value = '';
+      var img = $('profile-photo-img'); img.classList.add('hidden'); img.removeAttribute('src'); $('profile-initials').classList.remove('hidden');
+      toast('Foto quitada. Pulsa "Guardar cambios" para confirmar.', 'info');
+    });
+    var span = form.querySelector('button[type=submit] span'); if (span) span.textContent = 'GUARDAR CAMBIOS';
+    var sub = document.querySelector('.profile-edit-card .card-subheader p'); if (sub) sub.textContent = 'Actualiza nombre, cargo, contacto, empresa y fotografía. Los cambios se aplican en toda la plataforma.';
+  }
+
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'profile-form') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+
+    var f = { name: $('prof-name'), email: $('prof-email'), phone: $('prof-phone') };
+    Object.keys(f).forEach(function (k) { f[k].classList.remove('invalid'); });
+    var name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+    var bad = null;
+    if (name.length < 2) bad = f.name;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad = f.email;
+    else if (!/^[+\d][\d\s().-]{5,}$/.test(phone)) bad = f.phone;
+    if (bad) { bad.classList.add('invalid'); bad.focus(); toast('Revisa ' + (bad === f.name ? 'el nombre' : bad === f.email ? 'el correo electrónico' : 'el teléfono') + '.', 'error'); return; }
+
+    var urlVal = $('prof-avatar-url').value.trim(), avatar;
+    if (urlVal) { avatar = urlVal; avatarData = null; } else avatar = avatarData || '';
+
+    try {
+      StorageService.saveProfile(Object.assign({}, StorageService.getProfile(), {
+        name: name, email: email, phone: phone,
+        jobTitle: $('prof-role').value.trim(),
+        company: $('prof-company').value.trim(),
+        avatarUrl: avatar
+      }));
+    } catch (err) { toast('No se pudo guardar: la foto es demasiado pesada.', 'error'); return; }
+
+    renderProfileSection();
+    toast('Perfil guardado y actualizado en toda la plataforma.', 'success');
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    injectProfileFields();
+    applyRole();
+    updateOps();
+    profileExtras();
+    refreshViews();
+  });
+})();
+  </script>
+
+  <script>
+/* ========================================================================
+   CARGA PERSISTENTE DE LOGO (SIN MODIFICAR DISEÑO NI PROPORCIONES)
+   ======================================================================== */
+(function () {
+  'use strict';
+
+  var MEDIA_KEY = 'control_real_brand_media_v1';
+  var DEFAULT_LOGO = 'LOHJ.png';
+  var DEFAULT_EAGLE = 'AGUILAREAL.webp';
+
+  function getMedia() {
+    try {
+      return JSON.parse(localStorage.getItem(MEDIA_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveMedia(data) {
+    try {
+      localStorage.setItem(MEDIA_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) {
+      if (typeof showToast === 'function') {
+        showToast('La imagen supera el límite de almacenamiento del navegador.', 'error');
+      }
+      return false;
+    }
+  }
+
+  function applyMedia() {
+    var m = getMedia();
+    var logoSrc = m.logo || DEFAULT_LOGO;
+    var eagleSrc = m.eagle || DEFAULT_EAGLE;
+
+    document.querySelectorAll('.brand-logo-target').forEach(function (imgEl) {
+      imgEl.src = logoSrc;
+    });
+
+    var bannerEagle = document.getElementById('img-banner');
+    if (bannerEagle) bannerEagle.src = eagleSrc;
+  }
+
+  function compressImage(file, maxSize, quality, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width;
+        var h = img.height;
+        var scale = Math.min(1, maxSize / Math.max(w, h));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        var isPng = file.type === 'image/png';
+        var output = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+        cb(output);
+      };
+      img.onerror = function () {
+        cb(reader.result);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function buildUploaderBar() {
+    var inicio = document.getElementById('section-inicio');
+    if (!inicio || document.getElementById('x-brand-uploader')) return;
+
+    var style = document.createElement('style');
+    style.textContent =
+      '.x-brand-bar{margin-top:1.35rem;padding:.95rem 1.15rem;background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:var(--radius-md);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.85rem}' +
+      '.x-brand-title{font-family:var(--font-display);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}' +
+      '.x-brand-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}' +
+      '.x-brand-pick{display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .8rem;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--bg-deep);font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .2s ease}' +
+      '.x-brand-pick:hover{border-color:var(--accent-orange)}' +
+      '.x-brand-pick input{display:none}' +
+      '.x-brand-reset{padding:.48rem .75rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-size:.75rem;color:var(--text-muted)}' +
+      '.x-brand-reset:hover{color:var(--text-white);border-color:var(--border-strong)}';
+    document.head.appendChild(style);
+
+    var bar = document.createElement('div');
+    bar.id = 'x-brand-uploader';
+    bar.className = 'x-brand-bar';
+    bar.innerHTML =
+      '<span class="x-brand-title">Identidad visual guardada en el navegador</span>' +
+      '<div class="x-brand-controls">' +
+        '<label class="x-brand-pick">Subir Logo (LOHJ)<input type="file" id="x-upload-logo" accept="image/*" /></label>' +
+        '<label class="x-brand-pick">Subir Águila (AGUILAREAL)<input type="file" id="x-upload-eagle" accept="image/*" /></label>' +
+        '<button type="button" class="x-brand-reset" id="x-reset-media">Restaurar</button>' +
+      '</div>';
+
+    inicio.appendChild(bar);
+
+    document.getElementById('x-upload-logo').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImage(file, 420, 0.88, function (base64) {
+        var current = getMedia();
+        current.logo = base64;
+        if (saveMedia(current)) {
+          applyMedia();
+          if (typeof showToast === 'function') showToast('Logo guardado de forma permanente en este navegador.', 'success');
+        }
+      });
+      e.target.value = '';
+    });
+
+    document.getElementById('x-upload-eagle').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImage(file, 1100, 0.82, function (base64) {
+        var current = getMedia();
+        current.eagle = base64;
+        if (saveMedia(current)) {
+          applyMedia();
+          if (typeof showToast === 'function') showToast('Imagen del águila guardada de forma permanente.', 'success');
+        }
+      });
+      e.target.value = '';
+    });
+
+    document.getElementById('x-reset-media').addEventListener('click', function () {
+      localStorage.removeItem(MEDIA_KEY);
+      applyMedia();
+      if (typeof showToast === 'function') showToast('Se restauraron las rutas originales de assets.', 'info');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    buildUploaderBar();
+    applyMedia();
+  });
+})();
+  </script>
+
+  <style id="control-real-refresh">
+    :root {
+      --bg-deep:#ffffff; --bg-secondary:#ffffff; --bg-elevated:#f2f5fa;
+      --accent-blue:#2448d8; --accent-orange:#ed5b12;
+      --text-white:#15171c; --text-muted:#626b78;
+      --border-subtle:rgba(20,25,35,.12); --border-strong:rgba(20,25,35,.22);
+      --shadow-soft:0 12px 32px rgba(18,30,55,.12);
+    }
+    body { background:#fff; color:#15171c; }
+    .split-entry-wrapper { background:#fff; position:relative; overflow:hidden; }
+    .split-entry-wrapper::before { content:""; position:fixed; width:310px;height:310px;right:-155px;top:-150px;background:#2448d8;border-radius:42% 0 48% 50%;opacity:.12;pointer-events:none; }
+    .split-entry-wrapper::after { content:""; position:fixed; width:230px;height:230px;left:-120px;bottom:-115px;background:#ed5b12;border-radius:50%;opacity:.14;pointer-events:none; }
+    .split-top-label { color:#34405a; }
+    .split-stage { background:#fff; border:1px solid #e4e8ef; box-shadow:0 18px 55px rgba(15,25,45,.12); }
+    .split-left-panel { background:#101114; color:#fff; border-right:5px solid #ed5b12; position:relative; }
+    .split-left-panel::after { content:"";position:absolute;right:-1px;top:0;width:8px;height:100%;background:#2448d8;opacity:.95; }
+    .split-welcome-title { color:#fff; }
+    .split-right-panel { background:#fff; color:#15171c; }
+    .split-login-heading { color:#15171c; }
+    .auth-intro { color:#626b78;font-size:.9rem;text-align:center;margin:-1.45rem 0 1.4rem; }
+    .auth-role-row { display:grid;grid-template-columns:1fr 1fr;gap:.65rem; }
+    .auth-role-btn { border:1px solid #d8deea;border-radius:7px;padding:.8rem;font-weight:700;color:#313b50;background:#f5f7fb; }
+    .auth-role-btn.selected-cliente { background:#2448d8;color:white;border-color:#2448d8; }
+    .auth-role-btn.selected-trabajador { background:#ed5b12;color:#111;border-color:#ed5b12; }
+    .auth-field { display:flex;flex-direction:column;gap:.42rem;color:#202633;font-size:.82rem;font-weight:700; }
+    .auth-field input { width:100%;padding:.86rem 1rem;border:1px solid #d8deea;border-radius:7px;background:#fff;color:#15171c;text-align:left; }
+    .auth-field input:focus { outline:2px solid rgba(36,72,216,.18);border-color:#2448d8; }
+    .auth-register-only.hidden { display:none!important; }
+    .auth-toggle { margin-top:1rem;color:#2448d8;font-weight:700;text-decoration:underline;text-underline-offset:3px; }
+    .auth-note { margin-top:1rem;color:#77808e;font-size:.72rem;text-align:center; }
+    .split-submit-btn { background:#ed5b12;color:#111;border-color:#ed5b12; }
+    .split-submit-btn:hover { background:#d94d0b;color:#fff; }
+    .sidebar { background:#101114;border-right:3px solid #ed5b12;color:#fff; }
+    .sidebar .profile-mini-name,.sidebar .nav-item,.sidebar .support-link { color:#f5f6f8; }
+    .sidebar .nav-item:hover,.sidebar .nav-item.active { background:rgba(36,72,216,.22);color:#fff; }
+    .sidebar .support-box,.sidebar .sidebar-profile-card { background:#191b20;border-color:#383d48; }
+    .sidebar .x-role-switch { display:none!important; }
+    .main-content { background:#fff; }
+    .editorial-top-bar { color:#596273;border-bottom-color:#dce1e9; }
+    .hero-banner-card { background:#0b0c0e!important;border:0;min-height:340px;box-shadow:0 16px 38px rgba(0,0,0,.16); }
+    .hero-eagle-media { width:49%; }
+    .hero-eagle-media img { filter:grayscale(1);object-position:center 25%; }
+    .hero-eagle-media::after { background:linear-gradient(90deg,#0b0c0e 0%,rgba(11,12,14,.48) 40%,rgba(11,12,14,.06) 100%); }
+    .hero-title,.hero-description,.hero-content .hero-badge { color:#fff; }
+    .hero-subtitle { color:#ff7a2f; }
+    .hero-badge { background:rgba(237,91,18,.14);border-color:rgba(237,91,18,.55); }
+    .kpi-card,.order-card,.form-modal-card,.timeline-container,.tracking-order-banner,.filters-bar,.empty-state { background:#fff;border-color:#e1e5ec;color:#17191e;box-shadow:0 7px 22px rgba(25,38,65,.06); }
+    .kpi-label,.order-card-service,.banner-main p,.step-date { color:#626b78; }
+    .form-fieldset { background:#f7f8fb;border-color:#dce1e9; }
+    .form-group input,.form-group select,.form-group textarea,.search-box input,.select-wrapper select { background:#fff;color:#17191e;border-color:#d5dbe5; }
+    .app-footer { background:#fff;border-top:2px solid #15171c; }
+    .footer-social a { color:#2448d8; }
+    .footer-social a:hover { color:#ed5b12; }
+    .footer-social .social-icons a svg { width:21px; height:21px; display:block; }
+    .brand-logo-target { object-fit:contain!important; }
+    @media(max-width:768px) {
+      .split-stage { grid-template-columns:1fr; }
+      .split-left-panel { min-height:260px;padding:2rem 1.2rem; }
+      .hero-eagle-media { width:100%;opacity:.34; }
+      .hero-banner-card { min-height:360px; }
+      .hero-title,.hero-subtitle,.hero-description { position:relative; }
+    }
+  </style>
+  <script id="control-real-auth-refresh">
+  (function () {
+    'use strict';
+    var USERS_KEY = 'control_real_registered_users_v1';
+    var SESSION_KEY = 'control_real_session_v1';
+    var selectedRole = 'cliente';
+    var registerMode = false;
+    var $ = function (id) { return document.getElementById(id); };
+    function readUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function writeUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+    function setRoleUI(role) {
+      selectedRole = role === 'trabajador' ? 'trabajador' : 'cliente';
+      $('pill-select-cliente').classList.toggle('selected-cliente', selectedRole === 'cliente');
+      $('pill-select-trabajador').classList.toggle('selected-trabajador', selectedRole === 'trabajador');
+    }
+    function setMode(isRegister) {
+      registerMode = !!isRegister;
+      $('auth-heading').textContent = registerMode ? 'Crear cuenta' : 'Iniciar sesión';
+      $('btn-go-login-screen').textContent = registerMode ? 'Registrarme' : 'Iniciar sesión';
+      $('auth-toggle-mode').textContent = registerMode ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate aquí';
+      $('auth-password').autocomplete = registerMode ? 'new-password' : 'current-password';
+    }
+    async function passwordDigest(password) {
+      if (window.crypto && crypto.subtle && window.TextEncoder) {
+        var bytes = new TextEncoder().encode(password);
+        var hash = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(hash)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      }
+      // Fallback únicamente para pruebas locales cuando Web Crypto no esté disponible.
+      var h = 2166136261;
+      for (var i=0;i<password.length;i++) { h ^= password.charCodeAt(i); h = Math.imul(h,16777619); }
+      return 'local-' + (h >>> 0).toString(16);
+    }
+    function showApp(user) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email:user.email, role:user.role, name:user.name }));
+      var profile = StorageService.getProfile();
+      StorageService.saveProfile(Object.assign({}, profile, { name:user.name, email:user.email, jobTitle:user.role === 'trabajador' ? 'Trabajador' : 'Cliente' }));
+      $('screen-welcome').classList.add('hidden');
+      $('screen-login').classList.add('hidden');
+      $('app-shell').classList.remove('hidden');
+      // La cuenta autenticada define el rol; el usuario no puede alternarlo desde el menú.
+      var roleButton = document.querySelector('[data-x-role="' + user.role + '"]');
+      if (roleButton) roleButton.click();
+      document.querySelectorAll('[data-x-role]').forEach(function (b) { b.disabled = true; });
+      if (typeof renderProfileSection === 'function') renderProfileSection();
+      if (typeof navigateTo === 'function') navigateTo('inicio');
+      var nameNode = $('sidebar-user-name'); if (nameNode) nameNode.textContent = user.name;
+      var roleNode = document.querySelector('.profile-mini-role'); if (roleNode) roleNode.textContent = user.role === 'trabajador' ? 'Trabajador' : 'Cliente';
+      var orderNav = document.querySelector('[data-section="historial"] span');
+      if (orderNav) orderNav.textContent = user.role === 'trabajador' ? 'Gestión de pedidos' : 'Historial de pedidos';
+      var requestNav = document.querySelector('[data-section="solicitar"] span');
+      if (requestNav) requestNav.textContent = user.role === 'trabajador' ? 'Registrar pedido' : 'Solicitar pedido';
+    }
+    async function submitAuth() {
+      var email = $('entry-user-input').value.trim().toLowerCase();
+      var password = $('auth-password').value;
+      var name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { alert('Ingresa un correo electrónico válido.'); $('entry-user-input').focus(); return; }
+      if (password.length < 8) { alert('La contraseña debe tener al menos 8 caracteres.'); $('auth-password').focus(); return; }
+      var users = readUsers();
+      var digest = await passwordDigest(password);
+      if (registerMode) {
+        if (users.some(function (u) { return u.email === email; })) { alert('Ese correo ya está registrado. Inicia sesión.'); return; }
+        var user = { name:name, email:email, passwordHash:digest, role:selectedRole, createdAt:new Date().toISOString() };
+        users.push(user); writeUsers(users);
+        showApp(user);
+      } else {
+        var found = users.find(function (u) { return u.email === email && u.passwordHash === digest && u.role === selectedRole; });
+        if (!found) { alert('No existe una cuenta con esos datos y ese tipo de acceso. Regístrate o verifica tu correo, contraseña y perfil.'); return; }
+        showApp(found);
+      }
+    }
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      $('app-shell').classList.add('hidden');
+      $('screen-login').classList.add('hidden');
+      $('screen-welcome').classList.remove('hidden');
+      $('entry-user-input').value = ''; $('auth-password').value = '';
+      closeMobileSidebar();
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      setMode(false);
+      setRoleUI('cliente');
+      $('pill-select-cliente').addEventListener('click', function () { setRoleUI('cliente'); setMode(registerMode); });
+      $('pill-select-trabajador').addEventListener('click', function () { setRoleUI('trabajador'); setMode(registerMode); });
+      $('auth-toggle-mode').addEventListener('click', function () { setMode(!registerMode); });
+      $('btn-go-login-screen').addEventListener('click', function (e) {
+        e.preventDefault(); e.stopImmediatePropagation(); submitAuth();
+      }, true);
+      $('auth-password').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitAuth(); });
+      $('entry-user-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('auth-password').focus(); });
+      $('btn-quick-enter').addEventListener('click', function (e) {
+        e.preventDefault(); e.stopImmediatePropagation(); $('entry-user-input').focus();
+      }, true);
+      $('btn-logout-screen').addEventListener('click', logout);
+      document.querySelectorAll('[data-login-role]').forEach(function (b) {
+        b.addEventListener('click', function () { setRoleUI(b.getAttribute('data-login-role')); $('screen-login').classList.add('hidden'); $('screen-welcome').classList.remove('hidden'); });
+      });
+      // Impide que el antiguo acceso rápido permita entrar sin correo y contraseña.
+      document.querySelectorAll('[data-x-role]').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          if (!$('app-shell') || $('app-shell').classList.contains('hidden')) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+      });
+      var wa = 'https://wa.me/51999152888?text=' + encodeURIComponent('Hola Águila Real Publicidad Integral, deseo información sobre un pedido editorial.');
+      ['sidebar-whatsapp-btn','footer-link-whatsapp'].forEach(function (id) { if ($(id)) $(id).href = wa; });
+      if ($('footer-link-facebook')) $('footer-link-facebook').href = 'https://www.facebook.com/arpublicsrl?locale=es_LA';
+      if ($('footer-link-email')) $('footer-link-email').href = 'mailto:arpublicsrl@gmail.com';
+      if ($('footer-link-location')) $('footer-link-location').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Calle Nueva 327 2do Piso 221, Arequipa, Arequipa, Peru');
+      // Oculta el cambio manual de perfil y mantiene la sesión en la cuenta que inició.
+      document.querySelector('.x-role-switch').style.display = 'none';
+    });
+  })();
+  </script>
+
+</body>
+</html>
